@@ -1,9 +1,9 @@
 #!/bin/sh
-# Paints all three scenes and writes lossless WebP files to web/public/scene.
+# Paints the dusk scene and the layered morning scenes into web/public/scene.
+# The layers use sharp from the website, so run `pnpm install` in web/ first.
 set -e
 cd "$(dirname "$0")"; out=../../web/public/scene; tmp=$(mktemp -d)
-for p in day:scene small:scene-small dusk:dusk; do
-  node scene.mjs "${p%%:*}" "$tmp"
-  cwebp -quiet -lossless -z 9 "$tmp/${p%%:*}.png" -o "$out/${p##*:}.webp"
-done
+node scene.mjs dusk "$tmp"
+cwebp -quiet -lossless -z 9 "$tmp/dusk.png" -o "$out/dusk.webp"
 rm -r "$tmp"
+node ../../web/scripts/scene-layers.mjs
