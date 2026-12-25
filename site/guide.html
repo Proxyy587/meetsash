@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sash guide: install it and learn the strip</title>
+<meta name="description" content="A short guide to Sash for Mac: install it, move along the strip, set widths, build stacks, use layouts and script it.">
+<meta name="theme-color" content="#f4f4f5">
+<link rel="canonical" href="https://proxyy587.github.io/meetsash/guide.html">
+<meta property="og:type" content="article"><meta property="og:site_name" content="Sash">
+<meta property="og:title" content="Sash guide: install it and learn the strip">
+<meta property="og:description" content="A short guide to Sash for Mac: install it, move along the strip, set widths, build stacks, use layouts and script it.">
+<meta property="og:url" content="https://proxyy587.github.io/meetsash/guide.html">
+<meta property="og:image" content="https://proxyy587.github.io/meetsash/assets/social.png"><meta property="og:image:alt" content="Sash, a free window manager for Mac">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap">
+<link rel="icon" href="assets/favicon.svg"><link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/docs.css">
+<script src="js/docs.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="28" height="28">Sash</a>
+<nav class="links" aria-label="Main"><a href="index.html#demo">Demo</a><a href="index.html#features">Features</a><a href="shortcuts.html">Shortcuts</a><a href="guide.html" aria-current="page">Guide</a><a href="index.html#faq">FAQ</a><a href="https://github.com/Proxyy587/meetsash">GitHub</a></nav>
+<a class="btn btn-ink" href="https://github.com/Proxyy587/meetsash/releases/latest/download/Sash.dmg">Download</a></header>
+
+<main id="main" class="guide">
+<header><h1 class="display">A short <em>guide</em></h1>
+<p class="lead">The keys here are the ones Sash starts with. If you picked another style, see <a class="link" href="shortcuts.html">every shortcut</a>.</p></header>
+
+<details class="toc" open><summary>Contents</summary><nav aria-label="Contents"><ol>
+<li><a href="#install">Install</a></li>
+<li><a href="#first-strip">First strip</a></li>
+<li><a href="#move">Move around</a></li>
+<li><a href="#widths">Widths</a></li>
+<li><a href="#stacks">Stacks and tabs</a></li>
+<li><a href="#floating">Floating</a></li>
+<li><a href="#layouts">Layouts</a></li>
+<li><a href="#board">The board</a></li>
+<li><a href="#app-rules">App rules</a></li>
+<li><a href="#settings-file">Settings file</a></li>
+<li><a href="#command-line">Command line and links</a></li>
+<li><a href="#quitting">Quitting</a></li>
+<li><a href="#help">If something goes wrong</a></li>
+</ol></nav></details>
+<script>if (matchMedia('(max-width: 1160px)').matches) document.querySelector('.toc').open = false</script>
+
+<div class="prose">
+<section id="install"><h2>Install</h2>
+<p>Sash needs macOS 14 or later. Before you start, turn off Stage Manager and quit any other window manager.</p>
+<ol>
+<li><a href="https://github.com/Proxyy587/meetsash/releases/latest/download/Sash.dmg">Download Sash</a>, open the disk image and drag Sash to Applications.</li>
+<li>Open Sash. macOS says it cannot check the app. Choose <b>Done</b>, not Move to Trash.</li>
+<li>Go to <b>System Settings&nbsp;&gt; Privacy &amp; Security</b> and scroll down to Security. Next to the message about Sash, choose <b>Open Anyway</b>, then confirm.</li>
+<li>Turn Sash on under <b>Accessibility</b> when it asks. It starts by itself.</li>
+</ol>
+<p class="aside">The warning appears because Sash is not notarised. Apple only does that for paid developer accounts, and this is a free project. Use Open Anyway only for a copy from the <a href="https://github.com/Proxyy587/meetsash/releases">Sash releases page</a>.</p></section>
+
+<section id="first-strip"><h2>First strip</h2>
+<p>When Sash starts, your open windows line up as columns on one long strip. Your screen shows part of it, and the strip slides to show the rest.</p>
+<p>Open a new window and it lands to the right of the one you are using. Nothing else changes size.</p></section>
+
+<section id="move"><h2>Move around</h2>
+<p>Press <span class="keys" role="img" aria-label="Control Option Left Arrow"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←</kbd></span> and <span class="keys" role="img" aria-label="Control Option Right Arrow"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>→</kbd></span> to go from column to column. Add <span class="keys" role="img" aria-label="Shift"><kbd>⇧</kbd></span> to move the column itself. <span class="keys" role="img" aria-label="Control Option 1 to 9"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>1–9</kbd></span> jumps straight to one.</p>
+<p>To slide by hand, hold <span class="keys" role="img" aria-label="Option"><kbd>⌥</kbd></span> and scroll with two fingers. Clicking a window, the Dock and Command-Tab still work, and the strip follows.</p>
+<p>Three- and four-finger swipes are off until you choose them in <b>Settings&nbsp;&gt; Gestures</b>. They have not been tested on a real trackpad yet.</p></section>
+
+<section id="widths"><h2>Widths</h2>
+<p><span class="keys" role="img" aria-label="Control Option R"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>R</kbd></span> steps through a quarter, a third, half, two thirds, three quarters and full. Add <span class="keys" role="img" aria-label="Shift"><kbd>⇧</kbd></span> to step back.</p>
+<p><span class="keys" role="img" aria-label="Control Option F"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>F</kbd></span> fills the screen, and pressing it again goes back. <span class="keys" role="img" aria-label="Control Option B"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>B</kbd></span> gives every column the same width as this one. You can also drag a window’s edge.</p></section>
+
+<section id="stacks"><h2>Stacks and tabs</h2>
+<p><span class="keys" role="img" aria-label="Control Option S"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>S</kbd></span> puts a window under the one in the column to its left. <span class="keys" role="img" aria-label="Control Option Shift S"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>S</kbd></span> takes it out again.</p>
+<p><span class="keys" role="img" aria-label="Control Option Up Arrow"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↑</kbd></span> and <span class="keys" role="img" aria-label="Control Option Down Arrow"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↓</kbd></span> move through the stack. Drag the edge between two windows to change their heights, or press <span class="keys" role="img" aria-label="Control Option 0"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>0</kbd></span> to even them out.</p>
+<p><span class="keys" role="img" aria-label="Control Option T"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>T</kbd></span> turns the stack into tabs, so one window shows at a time at full height.</p></section>
+
+<section id="floating"><h2>Floating</h2>
+<p><span class="keys" role="img" aria-label="Control Option Space"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>Space</kbd></span> lifts a window off the strip. Press it again to put it back. If floating windows get covered, <span class="keys" role="img" aria-label="Control Option Apostrophe"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>'</kbd></span> brings them forward.</p>
+<p>Dialogs and windows with a fixed size float by themselves.</p></section>
+
+<section id="layouts"><h2>Layouts</h2>
+<p>A layout shows several windows at once. <span class="keys" role="img" aria-label="Control Command 2"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>2</kbd></span> puts two side by side, and <span class="keys" role="img" aria-label="Control Command 3"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>3</kbd></span> to <span class="keys" role="img" aria-label="Control Command 6"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>6</kbd></span> fit more. <span class="keys" role="img" aria-label="Control Command Left Arrow"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>←</kbd></span> and <span class="keys" role="img" aria-label="Control Command Right Arrow"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>→</kbd></span> give you two stacked windows beside a tall one.</p>
+<p><span class="keys" role="img" aria-label="Control Command Backslash"><kbd>⌃</kbd><kbd>⌘</kbd><kbd>\</kbd></span> goes back to the strip, with your order and widths as you left them.</p></section>
+
+<section id="board"><h2>The board</h2>
+<p>Click the Sash icon in the menu bar to open the board. Set the width of the current column, or pick a layout and see which apps will fill it.</p>
+<p>The buttons on the side open Settings, float a window, dim the others, and turn Sash on or off.</p></section>
+
+<section id="app-rules"><h2>App rules</h2>
+<p>Sash puts normal windows on the strip and lets the rest float. To change that for one app, go to <b>Settings&nbsp;&gt; Apps</b>.</p>
+<p>Choose <b>On the strip</b>, <b>Floating</b> or <b>Ignored</b>. Ignored means Sash acts as if the app is not there.</p></section>
+
+<section id="settings-file"><h2>Settings file</h2>
+<p>Sash keeps its settings in one text file, and you can edit it by hand. Changes apply when you save, and your comments stay put.</p>
+<pre tabindex="0" aria-label="Example of the settings file"><code><i># ~/.config/sash/sash.toml</i>
+[layout]
+gap_inner = 12
+default_column_width = 0.5
+
+[shortcuts.custom]
+cycle-width = "ctrl+alt+w"</code></pre>
+<p>The <a href="https://github.com/Proxyy587/meetsash/blob/main/docs/configuration.md">settings reference</a> lists every option.</p></section>
+
+<section id="command-line"><h2>Command line and links</h2>
+<p>Choose <b>Install sashctl</b> in <b>Settings&nbsp;&gt; General</b> to control Sash from a terminal. Links do the same from launchers and scripts.</p>
+<pre tabindex="0" aria-label="Example commands"><code>sashctl focus east
+sashctl width 0.5
+open "sash://layout?name=2+1"</code></pre>
+<p>If your terminal cannot find it, add <code>~/.local/bin</code> to your <code>PATH</code>. The <a href="https://github.com/Proxyy587/meetsash/blob/main/docs/cli.md">command line reference</a> has every command.</p></section>
+
+<section id="quitting"><h2>Quitting</h2>
+<p>Turn Sash off on the board, or quit it, and your windows go back to where they were. No apps close.</p>
+<p>When you turn it on again, windows that are still open return to their old order.</p></section>
+
+<section id="help"><h2>If something goes wrong</h2>
+<h3>Nothing moves</h3>
+<p>Open <b>Settings&nbsp;&gt; Mac setup</b>. Accessibility may be off, Stage Manager may be on, or another window manager may be running.</p>
+<h3>Accessibility is on, but Sash still asks</h3>
+<p>This can happen after an update. Remove Sash from the Accessibility list with the minus button, then add it again.</p>
+<h3>Open Anyway is missing</h3>
+<p>It only appears after macOS has blocked the app. Open Sash once more, close the warning and look again.</p>
+<h3>A shortcut does nothing</h3>
+<p>macOS or another app may be using it. <b>Settings&nbsp;&gt; Shortcuts</b> marks the ones that clash, and you can record a new key there.</p>
+<h3>An app keeps leaving the strip</h3>
+<p>Some apps move their own windows. After a few tries Sash lets them float, and names them in <b>Settings&nbsp;&gt; Apps</b>.</p>
+<h3>Not tested yet</h3>
+<p>Nobody has tried Sash on an Intel Mac, with a second display, or with three- and four-finger swipes on real hardware. If you do, <a href="https://github.com/Proxyy587/meetsash/issues">tell us how it went</a>.</p></section>
+
+</div>
+</main>
+
+<footer class="footer"><div class="wrap"><a class="brand" href="index.html"><img src="assets/icon.svg" alt="" width="26" height="26">Sash</a>
+<nav aria-label="Footer"><a href="shortcuts.html">Shortcuts</a><a href="guide.html">Guide</a><a href="https://github.com/Proxyy587/meetsash">GitHub</a><a href="https://github.com/Proxyy587/meetsash/releases">Releases</a><a href="https://github.com/Proxyy587/meetsash/issues">Report a problem</a></nav>
+<small>Free and open source under the MIT License.</small></div></footer>
+</body>
+</html>

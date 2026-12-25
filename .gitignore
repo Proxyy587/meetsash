@@ -1,0 +1,26 @@
+# Build output
+.build/
+build/
+.swiftpm/
+DerivedData/
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+*.profraw
+*.dSYM/
+
+# Local state
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json
+*.swp
+*.log
+.env
+.env.*
+
+# Signing material
+*.p12
+*.cer
+*.p8
+*.mobileprovision

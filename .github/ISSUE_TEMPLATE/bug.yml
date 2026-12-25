@@ -1,0 +1,72 @@
+name: Bug report
+description: Something did not work as you expected.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for reporting this. Window titles can be private, so check any screenshots or output before you post them.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to see it
+      placeholder: |
+        1. Open two windows
+        2. Press ⌃⌥ S
+        3. ...
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: Which app's window?
+      description: Leave this empty if it happens with every app.
+  - type: input
+    id: sash
+    attributes:
+      label: Sash version
+      description: See Settings > About.
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version
+    validations:
+      required: true
+  - type: dropdown
+    id: chip
+    attributes:
+      label: Mac
+      options:
+        - Apple silicon
+        - Intel
+    validations:
+      required: true
+  - type: dropdown
+    id: displays
+    attributes:
+      label: Displays
+      options:
+        - One
+        - Two or more
+    validations:
+      required: true
+  - type: checkboxes
+    id: setup
+    attributes:
+      label: Before you send
+      options:
+        - label: Stage Manager is off and no other window manager is running.
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else?
+      description: Settings you changed, a screen recording, or the output of `sashctl list`.

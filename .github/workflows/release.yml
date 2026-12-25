@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Test and package
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check that the tag matches VERSION
+        run: |
+          if [ "$GITHUB_REF_NAME" != "v$(cat VERSION)" ]; then
+            echo "The tag and the VERSION file do not match." >&2
+            exit 1
+          fi
+      - name: Unit tests
+        run: scripts/test.sh
+      - name: Package
+        run: scripts/package.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Sash
+          path: build/Sash.dmg
+          if-no-files-found: error
+          retention-days: 7
+
+  # Only this job can write to the repository, and it runs no code from it.
+  publish:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: Sash
+          path: dist
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NOTES: |
+            Download Sash.dmg, open it, and drag Sash to Applications. For macOS 14 or later.
+
+            Sash is not notarised, so macOS blocks it the first time. Go to System Settings > Privacy & Security and choose Open Anyway.
+
+            If you are updating, remove Sash from the Accessibility list and add it again.
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/Sash.dmg \
+            --repo "$GITHUB_REPOSITORY" \
+            --verify-tag \
+            --title "Sash ${GITHUB_REF_NAME#v}" \
+            --notes "$NOTES" \
+            --generate-notes

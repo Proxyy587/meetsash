@@ -1,0 +1,78 @@
+/* Shortcuts, guide and 404. Tokens and shared parts come from base.css. */
+[hidden] { display: none !important }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+main { padding-top: clamp(72px, 10vw, 128px) }
+main .display { font-size: clamp(46px, 6vw, 80px) }
+.keys { display: inline-flex; gap: 4px; white-space: nowrap }
+
+/* Shortcuts */
+.sheet { width: min(760px, 100% - 40px); min-height: 100vh; margin-inline: auto }
+.sheet > .display, .sheet > .lead, .hint { text-align: center }
+.sheet > .lead { margin-top: 18px; text-wrap: balance }
+.tools { display: flex; gap: 12px; margin-top: 52px }
+.seg { --i: 0; position: relative; flex: 1; display: grid; grid-template-columns: repeat(4, 1fr); min-width: 0; margin: 0; padding: 4px; border: 0; border-radius: 999px; background: #e7e8ea }
+.seg::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 4); border-radius: 999px; background: #fff; box-shadow: 0 1px 2px rgb(16 19 26 / .08), 0 4px 12px -4px rgb(16 19 26 / .16); transform: translateX(calc(var(--i) * 100%)); transition: transform .35s var(--ease) }
+.seg:has(label:nth-of-type(2) :checked) { --i: 1 } .seg:has(label:nth-of-type(3) :checked) { --i: 2 } .seg:has(label:nth-of-type(4) :checked) { --i: 3 }
+.seg label { position: relative; display: grid; place-items: center; height: 40px; border-radius: 999px; font-size: 15px; font-weight: 500; color: #565d69; cursor: pointer; transition: color .15s }
+.seg label:hover, .seg label:has(:checked) { color: var(--ink) }
+.seg input { position: absolute; inset: 0; margin: 0; opacity: 0; cursor: pointer }
+.seg label:has(:focus-visible) { outline: 2px solid var(--accent-text); outline-offset: 2px }
+.find { position: relative; flex: 0 0 240px }
+.find svg { position: absolute; left: 17px; top: 15px; width: 18px; height: 18px; color: var(--quiet) }
+.find input { width: 100%; height: 48px; padding: 0 16px 0 44px; border: 0; border-radius: 999px; background: #fff; box-shadow: 0 0 0 1px var(--line); font: 400 16px/1 var(--sans); color: var(--ink); appearance: none }
+.find input::placeholder { color: var(--quiet); opacity: 1 }
+.find input::-webkit-search-cancel-button { filter: grayscale(1); cursor: pointer }
+.find input:focus-visible { border-radius: 999px; outline-offset: 2px }
+.hint { margin-top: 18px; font-size: 14.5px; color: var(--quiet) }
+.group { margin-top: 64px } .hint + .group { margin-top: 48px }
+.group h2, .prose h2 { font: 400 30px/1.2 var(--serif); letter-spacing: -.02em; color: var(--ink) }
+.group > p { margin-top: 6px; font-size: 15px; color: var(--quiet); text-wrap: pretty }
+.rows { margin: 18px 0 0; padding: 6px 28px }
+.rows > div { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 60px; padding: 12px 0 }
+.rows > div:not([hidden]) ~ div { border-top: 1px solid var(--line) }
+.rows dt { color: var(--ink) } .rows dt .keys { margin-inline: 3px } .rows dd { flex: none; margin: 0 }
+.rows dd kbd { min-width: 28px; height: 28px; font-size: 14px }
+.words dd { flex: 0 1 50%; font-size: 15px; text-align: right; text-wrap: balance }
+.none { margin-top: 72px; text-align: center }
+button.link { padding: 0; border: 0; background: none }
+
+/* Guide */
+.guide { width: min(680px, 100% - 40px); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) }
+.guide .lead { margin-top: 20px; max-width: 32em }
+.toc { margin-top: 36px; border-block: 1px solid var(--line); font-size: 15px }
+.toc summary { display: flex; align-items: center; justify-content: space-between; padding: 15px 0; font-weight: 500; color: var(--ink); cursor: pointer; list-style: none }
+.toc summary::-webkit-details-marker { display: none }
+.toc summary::after { content: ""; width: 8px; height: 8px; margin: -4px 4px 0 0; border: solid var(--quiet); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) }
+.toc[open] summary::after { margin-top: 4px; transform: rotate(225deg) }
+.toc ol { padding-bottom: 14px } .toc a { display: block; padding: 7px 0; color: var(--quiet); transition: color .15s }
+.toc a:hover, .toc a[aria-current] { color: var(--ink) }
+.prose { font-size: 17px; line-height: 1.75 }
+.prose section { margin-top: 72px }
+.prose h2 { font-size: 34px } .prose h2 + * { margin-top: 14px }
+.prose p, .prose li { text-wrap: pretty } .prose p + p, .prose p + ol, .prose ol + p, .prose pre + p { margin-top: 18px }
+.prose h3 { margin-top: 30px; font: 600 17px/1.5 var(--sans); letter-spacing: -.01em; color: var(--ink) } .prose h3 + p { margin-top: 4px }
+.prose b { font-weight: 500; color: var(--ink) }
+.prose a { color: var(--accent-text); text-decoration: underline; text-decoration-color: rgb(200 48 26 / .3); text-underline-offset: 4px } .prose a:hover { text-decoration-color: currentcolor }
+.prose ol { counter-reset: n } .prose li { counter-increment: n; position: relative; padding-left: 38px } .prose li + li { margin-top: 14px }
+.prose li::before { content: counter(n); position: absolute; left: 0; font: 400 21px/29px var(--serif); color: var(--quiet) }
+.prose .keys { margin-inline: 1px }
+.prose .aside { margin-top: 26px; padding: 20px 26px; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 15.5px; line-height: 1.65 }
+.prose pre { margin: 22px 0; padding: 22px 26px; overflow-x: auto; border-radius: 18px; background: #fff; box-shadow: 0 0 0 1px var(--line); font: 14px/1.75 var(--mono); color: var(--ink); tab-size: 2 }
+.prose pre i { font-style: normal; color: var(--quiet) } .prose p code { font: .88em var(--mono); color: var(--ink) }
+@media (min-width: 1161px) {
+  .guide { width: 1120px; grid-template-columns: 180px 680px; column-gap: 40px }
+  .guide > header, .prose { grid-column: 2 }
+  .toc { position: sticky; top: 120px; align-self: start; max-height: calc(100vh - 140px); overflow-y: auto; margin: 74px 0 0; border: 0; font-size: 14.5px } .toc summary { display: none }
+}
+
+/* 404 */
+.lost { display: grid; justify-items: center; align-content: center; min-height: 72vh; padding: 60px 20px 0; text-align: center }
+.lost .lead { margin: 20px 0 36px }
+
+@media (max-width: 680px) {
+  .tools { flex-direction: column; margin-top: 40px } .seg, .find { flex: none }
+  .group { margin-top: 52px } .rows { padding: 4px 20px } .rows > div { gap: 16px; min-height: 58px }
+  .rows dt { line-height: 1.4 }
+  .words .rows > div { display: block; padding: 16px 0 } .words dd { margin-top: 3px; text-align: left; text-wrap: pretty }
+  .prose { font-size: 16.5px } .prose section { margin-top: 60px } .prose h2 { font-size: 30px } .prose pre { padding: 18px 20px; font-size: 13px } .prose .aside { padding: 18px 20px }
+}
