@@ -1,122 +1,257 @@
-import type { Rect } from "./pane";
+// The strip in the page. A close copy of Sources/SashCore/Strip.swift and Geometry.swift, so the demos behave like the app.
+export interface Rect { x: number; y: number; w: number; h: number }
+/** Where a window belongs. `scrolls` windows move with the row, the others stay put. */
+export interface Frame extends Rect { scrolls: boolean; hidden: boolean }
+export type Shape = "2" | "3" | "2+1" | "1+2" | "4" | "5" | "6";
+export type Dir = "left" | "right" | "up" | "down";
+/** A part of the screen, or a size in points. */
+export type Width = { r: number } | { p: number };
+export interface Column { wins: number[]; weights: number[]; active: number; width: Width; back: Width | null; tabbed: boolean }
 
-/** The strip in the page. It follows the same rules as the app: columns keep their width, and the view slides to the one in focus. */
-export type Grid = "2" | "3" | "2+1" | "1+2" | "4";
-const T = 1 / 3;
-const GRIDS: Record<Grid, [number, number, number, number][]> = {
-  2: [[0, 0, 0.5, 1], [0.5, 0, 0.5, 1]],
-  3: [[0, 0, T, 1], [T, 0, T, 1], [2 * T, 0, T, 1]],
-  "2+1": [[0, 0, 0.5, 0.5], [0, 0.5, 0.5, 0.5], [0.5, 0, 0.5, 1]],
-  "1+2": [[0, 0, 0.5, 1], [0.5, 0, 0.5, 0.5], [0.5, 0.5, 0.5, 0.5]],
-  4: [[0, 0, 0.5, 0.5], [0.5, 0, 0.5, 0.5], [0, 0.5, 0.5, 0.5], [0.5, 0.5, 0.5, 0.5]],
+const row = (n: number, y: number, h: number): Rect[] => Array.from({ length: n }, (_, i) => ({ x: i / n, y, w: 1 / n, h }));
+const box = (x: number, y: number, w: number, h: number): Rect => ({ x, y, w, h });
+export const CELLS: Record<Shape, Rect[]> = {
+  2: row(2, 0, 1), 3: row(3, 0, 1),
+  "2+1": [box(0, 0, 0.5, 0.5), box(0, 0.5, 0.5, 0.5), box(0.5, 0, 0.5, 1)],
+  "1+2": [box(0, 0, 0.5, 1), box(0.5, 0, 0.5, 0.5), box(0.5, 0.5, 0.5, 0.5)],
+  4: [...row(2, 0, 0.5), ...row(2, 0.5, 0.5)], 5: [...row(3, 0, 0.5), ...row(2, 0.5, 0.5)], 6: [...row(3, 0, 0.5), ...row(3, 0.5, 0.5)],
 };
-export const TAB = 40;
-
-interface Column { wins: number[]; ratio: number; active: number; tabbed: boolean; back: number | null }
-const column = (wins: number[], ratio: number): Column => ({ wins, ratio, active: 0, tabbed: false, back: null });
+export const PRESETS = [0.25, 1 / 3, 0.5, 2 / 3, 0.75, 1];
+export const TAB_BAR = 30;
+const clamp = (v: number, lo: number, hi: number) => Math.min(Math.max(v, lo), hi);
+const swap = <T,>(list: T[], a: number, b: number) => { [list[a], list[b]] = [list[b], list[a]]; };
 
 export class Strip {
-  cols: Column[] = []; focus = 0; scroll = 0; grid: Grid | null = null; shown: number[] = [];
-  W = 0; H = 0; gap = 14; small = false;
+  cols: Column[] = []; focus = 0; grid: Shape | null = null; shown: number[] = []; scroll = 0;
+  inner = 8; outer = 8; presets = PRESETS;
 
-  constructor(private aspects: number[]) {}
+  constructor(public W: number, public H: number) {}
 
-  size(W: number, H: number) {
-    const was = this.small;
-    this.W = W; this.H = H; this.small = W < 640; this.gap = this.small ? 10 : 16;
-    if (!this.cols.length || was !== this.small) this.reset();
-    if (!this.grid) this.centre();
-  }
-  reset() {
-    const natural = (a: number) => Math.min(this.small ? 0.86 : 0.62, ((this.H - 2 * this.gap) * a + this.gap) / (this.view + this.gap));
-    this.cols = this.aspects.map((a, i) => column([i], natural(a)));
-    this.grid = null; this.shown = []; this.focus = 0; this.centre();
-  }
+  copy(): Strip { return Object.assign(new Strip(this.W, this.H), structuredClone({ ...this })); }
 
-  get view() { return this.W - 2 * this.gap; }
-  get ratios() { return this.small ? [0.5, 0.7, 0.86, 1] : [0.25, T, 0.5, 2 * T, 0.75, 1]; }
-  get column() { return this.cols[this.focus]; }
-  get current() { return this.column.wins[this.column.active]; }
+  get view() { return Math.max(100, this.W - 2 * this.outer); }
+  get tall() { return Math.max(100, this.H - 2 * this.outer); }
+  get column(): Column | undefined { return this.cols[this.focus]; }
+  get current(): number | undefined { const c = this.column; return c?.wins[c.active]; }
   get order() { return this.cols.flatMap(c => c.wins); }
-  width(c: Column) { return Math.round((this.view + this.gap) * c.ratio - this.gap); }
-  offsets() { let x = 0; return this.cols.map(c => { const at = x; x += this.width(c) + this.gap; return at; }); }
-  clamp(s: number) {
-    const total = this.cols.reduce((n, c) => n + this.width(c) + this.gap, -this.gap);
-    return total <= this.view ? (total - this.view) / 2 : Math.min(Math.max(s, 0), total - this.view);
-  }
-  rubber(s: number) { const c = this.clamp(s); return c + (s - c) * 0.3; }
-  middle(i: number) { return this.clamp(this.offsets()[i] - (this.view - this.width(this.cols[i])) / 2); }
-  centre() { this.scroll = this.middle(this.focus); }
+  indexOf(id: number) { return this.cols.findIndex(c => c.wins.includes(id)); }
+  points(r: number) { return Math.floor((this.view + this.inner) * r - this.inner); }
+  width(c: Column) { return clamp("r" in c.width ? this.points(c.width.r) : c.width.p, 80, this.view); }
+  ratio(c: Column) { return "r" in c.width ? c.width.r : (this.width(c) + this.inner) / (this.view + this.inner); }
+  offsets() { let x = 0; return this.cols.map(c => { const at = x; x += this.width(c) + this.inner; return at; }); }
+  get content() { return this.cols.length ? this.cols.reduce((n, c) => n + this.width(c) + this.inner, -this.inner) : 0; }
 
-  /** Where every window belongs now, and where the tab bar goes. */
-  places(): { rects: Rect[]; bar: { x: number; w: number; column: Column } | null } {
-    const { gap: g } = this, h = this.H - 2 * g, rects: Rect[] = [];
-    let bar = null;
-    if (this.grid) {
-      const gw = this.view + g, gh = h + g, order = this.order, first = order.indexOf(this.shown[0]);
-      GRIDS[this.grid].forEach(([x, y, w, t], i) => { rects[this.shown[i]] = { x: g + Math.round(gw * x), y: g + Math.round(gh * y), w: Math.round(gw * w - g), h: Math.round(gh * t - g) }; });
-      order.forEach((id, i) => { if (rects[id]) return; const w = this.width(this.cols.find(c => c.wins.includes(id))!); rects[id] = { x: i < first ? -w - 60 : this.W + 60, y: g, w, h }; });
-      return { rects, bar };
+  bounds(): [number, number] {
+    const over = this.content - this.view;
+    if (over > 0) return [0, over];
+    const s = -Math.floor(-over / 2);
+    return [s, s];
+  }
+  clamp(s: number) { return Math.round(clamp(s, ...this.bounds())); }
+  /** Slides only as far as needed, or to the middle when the column you came from cannot share the screen. */
+  reveal(from?: number) {
+    const i = this.focus, c = this.cols[i], s = this.scroll;
+    if (!c) { this.scroll = this.clamp(s); return; }
+    const x = this.offsets(), w = this.width(c), view = this.view, p = from !== undefined && from !== i ? this.cols[from] : undefined;
+    if (p) {
+      const lo = Math.min(x[i], x[from!]), hi = Math.max(x[i] + w, x[from!] + this.width(p));
+      if (hi - lo > view && !(x[i] >= s - 0.5 && x[i] + w <= s + view + 0.5)) { this.scroll = this.clamp(x[i] - (view - w) / 2); return; }
     }
-    const at = this.offsets();
-    this.cols.forEach((c, i) => {
-      const w = this.width(c), x = g + at[i] - this.scroll;
-      if (c.tabbed) { bar = { x, w, column: c }; for (const id of c.wins) rects[id] = { x, y: g + TAB, w, h: h - TAB }; }
-      else { const each = (h + g) / c.wins.length; c.wins.forEach((id, r) => { rects[id] = { x, y: g + Math.round(r * each), w, h: Math.round(each - g) }; }); }
-    });
-    return { rects, bar };
+    this.scroll = this.clamp(x[i] < s ? x[i] : x[i] + w > s + view ? x[i] + w - view : s);
+  }
+  centre() { this.leave(); const c = this.column; if (c) this.scroll = Math.round(this.offsets()[this.focus] - (this.view - this.width(c)) / 2); }
+  /** Ends a swipe at the nearest tidy place, and focuses the column that landed. */
+  land(at: number) {
+    if (!this.cols.length) return;
+    const x = this.offsets(), view = this.view, w = this.cols.map(c => this.width(c)), goal = this.clamp(at);
+    this.scroll = x.flatMap((v, i) => [this.clamp(v), this.clamp(v + w[i] - view)]).reduce((a, b) => (Math.abs(b - goal) < Math.abs(a - goal) ? b : a));
+    const seen = (i: number) => x[i] >= this.scroll - 1 && x[i] + w[i] <= this.scroll + view + 1;
+    if (seen(this.focus)) return;
+    this.focus = this.cols.map((_, i) => i).sort((a, b) => +seen(b) - +seen(a) || Math.abs(a - this.focus) - Math.abs(b - this.focus))[0];
   }
 
-  go(i: number) { if (i >= 0 && i < this.cols.length) { this.focus = i; this.centre(); } }
-  pick(id: number) {
-    const i = this.cols.findIndex(c => c.wins.includes(id));
-    this.cols[i].active = this.cols[i].wins.indexOf(id); this.focus = i;
-    if (!this.grid) this.centre();
+  insert(id: number, width: Width) { this.add({ wins: [id], weights: [1], active: 0, width, back: null, tabbed: false }, this.cols.length ? this.focus + 1 : 0); if (this.grid) { if (this.shown.length < CELLS[this.grid].length) this.shown.push(id); else this.leave(); } }
+  private add(c: Column, at: number) { const from = this.focus; this.cols.splice(at, 0, c); this.focus = at; this.reveal(from); }
+  private take(c: Column, id: number) {
+    const i = c.wins.indexOf(id);
+    c.wins.splice(i, 1); c.weights.splice(i, 1);
+    if (c.active > i || c.active >= c.wins.length) c.active = Math.max(0, c.active - 1);
+    if (c.wins.length < 2) c.tabbed = false;
   }
-  stack() {
-    if (this.grid) this.leave();
-    if (this.cols.length < 2 || this.column.wins.length > 1) return;
-    // The first column has nothing on its left, so the page borrows the next one.
-    if (!this.focus) this.focus = 1;
-    const c = this.column, left = this.cols[this.focus - 1];
-    left.wins.push(...c.wins); left.active = left.wins.length - 1;
-    this.cols.splice(this.focus, 1); this.go(this.focus - 1);
+  private put(c: Column, id: number) { c.weights.push(c.weights.reduce((a, b) => a + b, 0) / c.weights.length); c.wins.push(id); c.active = c.wins.length - 1; }
+  private drop(i: number) { if (this.cols[i].wins.length) return; this.cols.splice(i, 1); if (this.focus > i || this.focus >= this.cols.length) this.focus = Math.max(0, this.focus - 1); }
+  remove(id: number) {
+    const i = this.indexOf(id);
+    if (i < 0) return;
+    this.shown = this.shown.filter(s => s !== id);
+    this.take(this.cols[i], id); this.drop(i);
+    if (!this.shown.length) this.grid = null;
+    this.reveal();
+  }
+
+  pick(id: number) {
+    const i = this.indexOf(id), from = this.focus;
+    if (i < 0) return false;
+    this.focus = i; this.cols[i].active = this.cols[i].wins.indexOf(id);
+    if (this.grid && !this.shown.includes(id)) this.leave();
+    this.reveal(from);
+    return true;
+  }
+  go(i: number) {
+    if (this.grid) return i in this.shown && this.pick(this.shown[i]);
+    if (!(i in this.cols) || i === this.focus) return false;
+    const from = this.focus; this.focus = i; this.reveal(from);
+    return true;
+  }
+  move(d: Dir) {
+    if (this.grid) { const next = this.beside(d); return next !== undefined && this.pick(next); }
+    if (d === "left" || d === "right") return this.go(this.focus + (d === "right" ? 1 : -1));
+    const c = this.column, r = c ? c.active + (d === "down" ? 1 : -1) : -1;
+    if (!c || !(r in c.wins)) return false;
+    c.active = r;
+    return true;
+  }
+  private beside(d: Dir): number | undefined {
+    const cells = CELLS[this.grid!], f = cells[this.shown.indexOf(this.current!)], e = 0.01;
+    if (!f) return;
+    const rows = (c: Rect) => c.y < f.y + f.h - e && f.y < c.y + c.h - e, cols = (c: Rect) => c.x < f.x + f.w - e && f.x < c.x + c.w - e;
+    const fits = { left: (c: Rect) => c.x + c.w <= f.x + e && rows(c), right: (c: Rect) => c.x >= f.x + f.w - e && rows(c), up: (c: Rect) => c.y + c.h <= f.y + e && cols(c), down: (c: Rect) => c.y >= f.y + f.h - e && cols(c) }[d];
+    const far = (c: Rect) => Math.hypot(c.x + c.w / 2 - f.x - f.w / 2, c.y + c.h / 2 - f.y - f.h / 2);
+    return this.shown.filter((_, i) => fits(cells[i])).sort((a, b) => far(cells[this.shown.indexOf(a)]) - far(cells[this.shown.indexOf(b)]))[0];
+  }
+
+  /** Trades places with the neighbour. Sideways moves the whole column, up and down moves inside a stack. */
+  trade(d: Dir) {
+    if (this.grid) { const other = this.beside(d); if (other === undefined) return false; swap(this.shown, this.shown.indexOf(this.current!), this.shown.indexOf(other)); return true; }
+    const c = this.column;
+    if (!c) return false;
+    if (d === "left" || d === "right") {
+      const from = this.focus, to = from + (d === "right" ? 1 : -1);
+      if (!(to in this.cols)) return false;
+      swap(this.cols, from, to); this.focus = to; this.reveal(from);
+    } else {
+      const r = c.active, to = r + (d === "down" ? 1 : -1);
+      if (!(to in c.wins)) return false;
+      swap(c.wins, r, to); swap(c.weights, r, to); c.active = to;
+    }
+    return true;
+  }
+  stack() { this.leave(); return this.cols.length > 1 && this.stackInto(this.current!, this.focus > 0 ? this.focus - 1 : 1); }
+  stackInto(id: number, target: number) {
+    const from = this.indexOf(id);
+    if (from < 0 || from === target || !(target in this.cols)) return false;
+    const into = this.cols[target];
+    this.take(this.cols[from], id); this.put(into, id); this.drop(from);
+    this.focus = this.cols.indexOf(into); this.reveal();
+    return true;
   }
   unstack() {
+    this.leave();
     const c = this.column;
-    if (this.grid || c.wins.length < 2) return;
-    const [id] = c.wins.splice(c.active, 1);
-    c.active = Math.max(0, c.active - 1); if (c.wins.length < 2) c.tabbed = false;
-    this.cols.splice(this.focus + 1, 0, column([id], c.ratio)); this.go(this.focus + 1);
+    if (!c || c.wins.length < 2) return false;
+    const id = this.current!;
+    this.take(c, id); this.add({ wins: [id], weights: [1], active: 0, width: c.width, back: null, tabbed: false }, this.focus + 1);
+    return true;
   }
-  tabs() { if (this.grid) this.leave(); if (this.column.wins.length < 2) this.stack(); this.column.tabbed = !this.column.tabbed; }
-  step(d: number) {
-    if (this.grid) this.leave();
-    const list = this.ratios, c = this.column, i = list.findIndex(r => Math.abs(r - c.ratio) < 0.01);
-    const near = i < 0 ? (d > 0 ? list.findIndex(r => r > c.ratio) - 1 : list.findIndex(r => r > c.ratio)) : i;
-    c.ratio = list[(near + d + list.length) % list.length]; this.centre();
+  tabs() { this.leave(); const c = this.column; if (!c || c.wins.length < 2) return false; c.tabbed = !c.tabbed; return true; }
+  even() { const c = this.column; if (!c || c.wins.length < 2) return false; c.weights = c.weights.map(() => 1); return true; }
+
+  setWidth(w: Width) { this.leave(); const c = this.column; if (!c) return false; c.width = w; c.back = null; this.reveal(); return true; }
+  step(back = false) {
+    const c = this.column;
+    if (!c) return false;
+    const p = this.presets, now = this.ratio(c);
+    return this.setWidth({ r: back ? p.findLast(r => r < now - 0.01) ?? p[p.length - 1] : p.find(r => r > now + 0.01) ?? p[0] });
   }
   full() {
-    if (this.grid) this.leave();
+    this.leave();
     const c = this.column;
-    if (c.ratio === 1 && c.back) { c.ratio = c.back; c.back = null; } else if (c.ratio !== 1) { c.back = c.ratio; c.ratio = 1; }
-    this.centre();
+    if (!c) return false;
+    if (c.back) { c.width = c.back; c.back = null; } else { c.back = c.width; c.width = { r: 1 }; }
+    this.reveal();
+    return true;
   }
-  lay(name: Grid) {
-    const order = this.order, n = GRIDS[name].length;
-    if (order.length < n) return;
-    const at = Math.max(0, Math.min(order.indexOf(this.grid ? this.shown[0] : this.current), order.length - n));
-    this.grid = name; this.shown = order.slice(at, at + n);
-    if (!this.shown.includes(this.current)) this.pick(this.shown[0]);
+  match() { this.leave(); const w = this.column?.width; if (!w) return false; for (const c of this.cols) { c.width = w; c.back = null; } this.reveal(); return true; }
+
+  lay(shape: Shape) {
+    const all = this.order, n = CELLS[shape].length, x = this.offsets();
+    if (!all.length) return false;
+    const first = x.findIndex(v => v >= this.scroll - 1), f = Math.max(0, all.indexOf(this.current!));
+    let at = first < 0 ? 0 : this.cols.slice(0, first).reduce((k, c) => k + c.wins.length, 0);
+    at = Math.min(at, Math.max(0, all.length - n), f);
+    if (f >= at + n) at = f - n + 1;
+    this.grid = shape; this.shown = all.slice(at, at + n);
+    return true;
   }
-  leave() { this.grid = null; this.shown = []; this.centre(); }
-  arrow(dx: number, dy: number) {
-    if (this.grid) {
-      const cells = GRIDS[this.grid], mid = (c: number[]) => [c[0] + c[2] / 2, c[1] + c[3] / 2], [mx, my] = mid(cells[this.shown.indexOf(this.current)]);
-      const best = cells.map((c, i) => { const [x, y] = mid(c); return { i, along: dx ? (x - mx) * dx : (y - my) * dy, off: dx ? Math.abs(y - my) : Math.abs(x - mx) }; })
-        .filter(o => o.along > 0.1 && (dx || o.off < 0.1)).sort((a, b) => a.along + a.off - b.along - b.off)[0];
-      if (best) this.pick(this.shown[best.i]);
-    } else if (dx) this.go(this.focus + dx);
-    else { const r = this.column.active + dy; if (r >= 0 && r < this.column.wins.length) this.column.active = r; }
+  leave() { if (!this.grid) return false; this.grid = null; this.shown = []; this.reveal(); return true; }
+
+  /** Runs one of the app's commands by its ID. False when there was nothing to do. */
+  run(id: string): boolean {
+    const [verb, rest] = [id.slice(0, id.indexOf("-")), id.slice(id.indexOf("-") + 1)];
+    if (verb === "focus") return rest === "first" ? this.go(0) : rest === "last" ? this.go((this.grid ? this.shown : this.cols).length - 1) : this.move(rest as Dir);
+    if (verb === "move") return this.trade(rest as Dir);
+    if (verb === "jump") return this.go(+rest - 1);
+    if (verb === "layout") return rest === "strip" ? this.leave() : this.lay(rest as Shape);
+    switch (id) {
+      case "stack": return this.stack();
+      case "unstack": return this.unstack();
+      case "tabs": return this.tabs();
+      case "equalize": return this.even();
+      case "center": if (!this.cols.length) return false; this.centre(); return true;
+      case "cycle-width": return this.step();
+      case "cycle-width-back": return this.step(true);
+      case "full-width": return this.full();
+      case "match-widths": return this.match();
+    }
+    return false;
+  }
+
+  frames(): Map<number, Frame> {
+    const out = new Map<number, Frame>(), top = this.outer, xs = this.offsets(), g = this.inner, order = this.order, first = order.indexOf(this.shown[0]);
+    this.cols.forEach((c, i) => {
+      const w = this.width(c), x = this.outer + xs[i], n = c.wins.length, free = this.tall - g * (n - 1), total = c.weights.reduce((a, b) => a + b, 0);
+      let y = top;
+      c.wins.forEach((id, r) => {
+        const h = c.tabbed ? this.tall - TAB_BAR : r === n - 1 ? top + this.tall - y : Math.round((free * c.weights[r]) / total);
+        // While a layout is showing, the rest of the row waits past the nearest edge.
+        out.set(id, this.grid ? { x: order.indexOf(id) < first ? -w - 40 : this.W + 40, y, w, h, scrolls: false, hidden: true } : { x, y: c.tabbed ? top + TAB_BAR : y, w, h, scrolls: true, hidden: false });
+        if (!c.tabbed) y += h + g;
+      });
+    });
+    if (this.grid) this.shown.forEach((id, i) => {
+      const c = CELLS[this.grid!][i], x0 = Math.round((this.view + g) * c.x), x1 = Math.round((this.view + g) * (c.x + c.w)), y0 = Math.round((this.tall + g) * c.y), y1 = Math.round((this.tall + g) * (c.y + c.h));
+      out.set(id, { x: this.outer + x0, y: top + y0, w: x1 - x0 - g, h: y1 - y0 - g, scrolls: false, hidden: false });
+    });
+    return out;
+  }
+}
+
+/** A damped spring stepped with the exact solution. Glides follow the least jerky path. Both can be redirected at any moment. */
+export class Spring {
+  velocity = 0; private pull = 0; private left: number | null = null; private fresh = false;
+  target: number;
+  constructor(public value: number) { this.target = value; }
+  get still() { return this.left === null && !this.fresh && Math.abs(this.value - this.target) < 0.5 && Math.abs(this.velocity) < 8; }
+  jump(v: number) { this.value = this.target = v; this.velocity = this.pull = 0; this.left = null; this.fresh = false; }
+  glide(to: number) { this.target = to; this.left = null; this.fresh = true; }
+  fling(to: number, velocity: number) { this.target = to; this.velocity = velocity; this.pull = 0; this.left = null; this.fresh = false; }
+  /** `time` is roughly how long the move takes to look finished, in seconds. */
+  step(dt: number, time: number) {
+    if (time <= 0.01) return this.jump(this.target);
+    if (this.fresh) { this.fresh = false; this.left = time; }
+    if (this.left !== null) {
+      const T = this.left;
+      if (dt >= T - 1e-6) return this.jump(this.target);
+      const s = dt / T, e = this.value - this.target, v = this.velocity * T, a = this.pull * T * T;
+      const c3 = -10 * e - 6 * v - 1.5 * a, c4 = 15 * e + 8 * v + 1.5 * a, c5 = -6 * e - 3 * v - 0.5 * a;
+      this.value = this.target + e + s * (v + s * (a / 2 + s * (c3 + s * (c4 + s * c5))));
+      this.velocity = (v + s * (a + s * (3 * c3 + s * (4 * c4 + s * 5 * c5)))) / T;
+      this.pull = (a + s * (6 * c3 + s * (12 * c4 + s * 20 * c5))) / (T * T);
+      this.left = T - dt;
+      return;
+    }
+    const o = 6.6 / time, d = this.value - this.target, c = this.velocity + o * d, e = Math.exp(-o * dt);
+    this.value = this.target + (d + c * dt) * e; this.velocity = (this.velocity - o * c * dt) * e;
+    if (this.still) this.jump(this.target);
   }
 }

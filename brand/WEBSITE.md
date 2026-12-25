@@ -11,7 +11,7 @@ pnpm check && pnpm build   # what GitHub runs
 
 ## Look
 
-- **Type:** Geist, one family throughout. Large headings are tight and medium weight.
+- **Type:** Newsreader at regular weight for large headings, with one word in italics. Geist for text and controls. Headings and media are centred; long text and tables are left-aligned.
 - **Colour:** cool light greys with one accent, vermilion. Use the darker vermilion for buttons and small text.
 - **Scenes:** the painted morning opens the home page and the dusk closes every page. Nothing else is decorated.
 - **Pictures:** real captures of Sash and real windows. No drawn app windows.

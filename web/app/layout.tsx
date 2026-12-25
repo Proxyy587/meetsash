@@ -1,9 +1,13 @@
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
+import { Newsreader } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { KeyEcho } from "@/components/key-echo";
 import { Nav } from "@/components/nav";
 import { ORIGIN, SITE, asset } from "@/lib/site";
 import "./globals.css";
+
+const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader", display: "swap" });
 
 const title = "Sash: a free scrolling window manager for Mac";
 const description = "Your Mac windows sit on one long strip that slides under the screen. Open another and none of the others shrink. Free and open source.";
@@ -20,12 +24,11 @@ export const viewport: Viewport = { themeColor: "#6d9eea", colorScheme: "light" 
 
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-GB" className={GeistSans.variable} data-scroll-behavior="smooth">
-      <head><noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style></noscript></head>
+    <html lang="en-GB" className={`${GeistSans.variable} ${newsreader.variable}`} data-scroll-behavior="smooth">
       <body>
-        <noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style></noscript>
-        <a href="#main" className="fixed top-3 left-3 z-40 -translate-y-20 rounded-control bg-panel px-4 py-2 font-medium text-ink focus:translate-y-0">Skip to content</a>
-        <Nav />{children}<Footer />
+        <noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}[data-fold]{grid-template-rows:1fr!important;opacity:1!important}"}</style></noscript>
+        <a href="#main" className="fixed top-3 left-3 z-40 -translate-y-20 rounded-full bg-white px-5 py-2.5 font-medium text-ink shadow-bar focus:translate-y-0">Skip to content</a>
+        <Nav />{children}<Footer /><KeyEcho />
       </body>
     </html>
   );

@@ -10,7 +10,6 @@ const SORTS: [Sort, string][] = [["name", "Name"], ["price", "Price"], ["stars",
 
 const cost = (a: App) => a.free ? 0 : Number(/\d+(\.\d+)?/.exec(a.price)?.[0] ?? 0);
 const host = (u: string) => { const { hostname, pathname } = new URL(u); return hostname.replace(/^www\./, "") + (pathname.length > 1 ? pathname.replace(/\/$/, "") : ""); };
-const chip = "h-10 rounded-control px-4 text-[15px] font-medium transition-colors duration-200";
 const columns = "lg:grid-cols-[1.2fr_2fr_1.3fr_1.2fr_20px]";
 
 const facts = (a: App) => ([
@@ -33,18 +32,18 @@ export function CompareList({ apps }: { apps: App[] }) {
 
   return (
     <>
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-        <div role="group" aria-label="Kind of window manager" className="flex flex-wrap gap-1.5">
-          {KINDS.map(([id, name]) => <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)} className={`${chip} max-sm:px-3 ${kind === id ? "bg-ink text-white" : "bg-tint text-ink hover:bg-[#dde3ea]"}`}>{name}</button>)}
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+        <div role="group" aria-label="Kind of window manager" className="flex flex-wrap justify-center gap-1.5">
+          {KINDS.map(([id, name]) => <button key={id} type="button" aria-pressed={kind === id} onClick={() => setKind(id)} className="chip max-sm:px-3.5">{name}</button>)}
         </div>
         <label className="flex h-10 cursor-pointer items-center gap-2 text-[15px] font-medium text-ink"><input type="checkbox" checked={free} onChange={e => setFree(e.target.checked)} className="size-4.5 accent-deep" />Free only</label>
-        <div className="flex items-center gap-1.5 md:ml-auto">
+        <div className="flex items-center gap-1.5">
           <label htmlFor="sort" className="mr-1 text-[15px]">Sort by</label>
           <span className="relative">
-            <select id="sort" value={sort} onChange={e => choose(e.target.value as Sort | "")} className={`${chip} appearance-none bg-tint pr-9 text-ink`}><option value="">Our order</option>{SORTS.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
+            <select id="sort" value={sort} onChange={e => choose(e.target.value as Sort | "")} className="chip appearance-none pr-9"><option value="">Our order</option>{SORTS.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
             <CaretDownIcon aria-hidden weight="bold" size={13} className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-ink" />
           </span>
-          <button type="button" disabled={!sort} onClick={() => setDown(!down)} aria-label={down ? "Sorted high to low. Switch to low to high" : "Sorted low to high. Switch to high to low"} className="grid size-10 place-items-center rounded-control bg-tint text-ink transition-opacity disabled:opacity-40">{down ? <ArrowDownIcon weight="bold" /> : <ArrowUpIcon weight="bold" />}</button>
+          <button type="button" disabled={!sort} onClick={() => setDown(!down)} aria-label={down ? "Sorted high to low. Switch to low to high" : "Sorted low to high. Switch to high to low"} className="chip w-10 px-0 disabled:pointer-events-none disabled:opacity-40">{down ? <ArrowDownIcon weight="bold" /> : <ArrowUpIcon weight="bold" />}</button>
         </div>
       </div>
       <p role="status" className="sr-only">{list.length} apps</p>

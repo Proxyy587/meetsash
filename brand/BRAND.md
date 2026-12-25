@@ -51,7 +51,7 @@ The Mac app icon is drawn by `scripts/icon.swift`. If you change it, change `ico
 
 ## Type and shape
 
-Use the system font: SF Pro on Mac, Geist on the website. Bold for headings, regular for text. Surfaces are flat, with one light shadow at most. No purple gradients, no glass effects.
+Use the system font: SF Pro on Mac. On the website, Newsreader for large headings and Geist for everything else. Bold for headings, regular for text. Surfaces are flat, with one light shadow at most. No purple gradients, no glass effects.
 
 ## Voice
 

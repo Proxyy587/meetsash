@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Contents } from "@/components/contents";
+import { PageHead } from "@/components/page-head";
 import { Keys } from "@/components/keys";
 import { DOCS, DOWNLOAD, ISSUES, RELEASES, SITE } from "@/lib/site";
 
@@ -91,13 +92,10 @@ open "sash://layout?name=2+1"`}</Code>
 export default function Guide() {
   return (
     <main id="main" className="shell pt-20 pb-28 md:pt-24">
-      <header className="lg:ml-[312px]">
-        <h1 className="title">User guide</h1>
-        <p className="lead mt-5 max-w-[54ch]">The keys here are the ones Sash starts with. If you picked another style, see <Link href="/shortcuts" className="link">every shortcut</Link>.</p>
-      </header>
-      <div className="mt-14 grid gap-x-16 gap-y-10 lg:grid-cols-[248px_1fr]">
+      <PageHead title={<>User <em>guide</em></>}>The keys here are the ones Sash starts with. If you picked another style, see <Link href="/shortcuts" className="link">every shortcut</Link>.</PageHead>
+      <div className="mt-14 grid gap-x-10 gap-y-10 lg:grid-cols-[1fr_minmax(0,660px)_1fr]">
         <Contents items={PARTS.map(({ id, title }) => ({ id, text: title }))} />
-        <article className="prose max-w-[700px] min-w-0">
+        <article className="prose w-full min-w-0 max-lg:mx-auto max-lg:max-w-[660px]">
           {PARTS.map(p => <section key={p.id} aria-labelledby={p.id}><h2 id={p.id}>{p.title}</h2>{p.body}</section>)}
         </article>
       </div>

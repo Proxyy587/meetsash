@@ -11,7 +11,3 @@ export function Logo({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-
-export function Wordmark({ className = "" }: { className?: string }) {
-  return <svg viewBox="121 29 180 68" aria-hidden className={className}><path fill="currentColor" d={LETTERS} /></svg>;
-}

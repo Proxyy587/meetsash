@@ -17,7 +17,7 @@ export function Contents({ items }: { items: { id: string; text: string }[] }) {
   return (
     <>
       <nav aria-label="On this page" className="sticky top-28 hidden max-h-[calc(100dvh-9rem)] overflow-y-auto lg:block">{list}</nav>
-      <details className="fold rounded-control bg-panel px-4 shadow-[0_0_0_1px_rgb(16_19_26/0.09)] lg:hidden"><summary className="list-none py-3 font-medium text-ink">On this page</summary><nav aria-label="On this page" className="pb-4">{list}</nav></details>
+      <details className="fold mx-auto max-w-[680px] rounded-control bg-white px-4 shadow-[0_0_0_1px_rgb(16_19_26/0.09)] lg:hidden"><summary className="list-none py-3 font-medium text-ink">On this page</summary><nav aria-label="On this page" className="pb-4">{list}</nav></details>
     </>
   );
 }

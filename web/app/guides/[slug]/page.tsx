@@ -23,17 +23,17 @@ export default async function GuidePage(props: Props) {
   const next = [...guides.filter(o => o.group === g.group && o !== g), ...guides.filter(o => o.group !== g.group)].slice(0, 3);
   return (
     <main id="main" className="shell pt-16 pb-28 md:pt-20">
-      <header className="lg:ml-[312px]">
+      <header className="text-center">
         <Link href="/guides" className="link text-[15px]">All guides</Link>
-        <h1 className="title mt-4 max-w-[20ch]">{g.title}</h1>
-        <p className="lead mt-5 max-w-[58ch]">{g.summary}</p>
+        <h1 className="title-section mx-auto mt-4 max-w-[20ch]">{g.title}</h1>
+        <p className="lead mx-auto mt-4 max-w-[56ch]">{g.summary}</p>
         <p className="mt-3 text-[14.5px] text-quiet">Updated <time dateTime={g.updated}>{date(g.updated)}</time></p>
       </header>
-      <div className="mt-12 grid gap-x-16 gap-y-10 lg:grid-cols-[248px_1fr]">
+      <div className="mt-14 grid gap-x-10 gap-y-10 lg:grid-cols-[1fr_minmax(0,680px)_1fr]">
         {heads.length > 1 ? <Contents items={heads} /> : <span className="max-lg:hidden" />}
-        <article className="max-w-[720px] min-w-0">
+        <article className="w-full min-w-0 max-lg:mx-auto max-lg:max-w-[680px]">
           <Blocks blocks={g.blocks} />
-          {g.faq && g.faq.length > 0 && <><h2 id="questions" className="mt-14 mb-3 scroll-mt-28 text-[27px] leading-tight font-semibold tracking-[-0.03em]">Questions</h2><Faq items={g.faq} /></>}
+          {g.faq && g.faq.length > 0 && <><h2 id="questions" className="mt-14 mb-3 scroll-mt-28 font-display text-[32px] leading-[1.15] tracking-[-0.02em]">Questions</h2><Faq items={g.faq} /></>}
           <h2 className="heading mt-20">Read next</h2>
           <ul className="mt-3 grid gap-2">{next.map(o => <li key={o.slug}><Link href={guidePath(o)} className="link">{o.title}</Link></li>)}</ul>
         </article>

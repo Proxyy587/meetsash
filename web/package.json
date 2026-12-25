@@ -4,8 +4,8 @@
   "version": "1.0.0",
   "license": "MIT",
   "scripts": {
-    "dev": "node scripts/small.mjs && next dev --port 4173",
-    "build": "node scripts/small.mjs && next build && node scripts/after-build.mjs",
+    "dev": "next dev --port 4173",
+    "build": "next build && node scripts/after-build.mjs",
     "check": "next typegen && tsc --noEmit",
     "preview": "node scripts/preview.mjs"
   },

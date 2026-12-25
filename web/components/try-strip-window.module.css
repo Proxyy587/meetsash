@@ -1,0 +1,39 @@
+/* A window made from its capture. lib/try-strip-scene.ts moves the parts, and every frame only writes transforms. */
+.win { position: absolute; left: 0; top: 0; will-change: transform; pointer-events: none; }
+.win > *, .shade, .body { position: absolute; left: 0; top: 0; }
+.shade { transform-origin: 0 0; border-radius: var(--corner); box-shadow: 0 0 0 0.5px rgb(16 19 26 / 0.3), 0 calc(14px * var(--k)) calc(30px * var(--k)) calc(-10px * var(--k)) rgb(8 12 30 / 0.55); }
+.win[data-lift] .shade { box-shadow: 0 0 0 0.5px rgb(16 19 26 / 0.3), 0 30px 60px -12px rgb(8 12 30 / 0.75); }
+.body, .body [data-clip] { overflow: hidden; border-radius: var(--corner); }
+.body [data-clip] { position: absolute; inset: 0; }
+.body .inside { overflow: visible; border-radius: 0; background: #e7ebf0; }
+.pic { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; }
+/* Where a window is wider than its capture, plain areas simply carry on. The lines sit where they sit in the capture. */
+.textedit { background: linear-gradient(#fff calc(92px * var(--s)), #dcdcdc 0 calc(93.5px * var(--s)), #fff 0 calc(136px * var(--s)), #cfcfcf 0 calc(137.5px * var(--s)), #fff 0) !important; }
+.terminal { background: linear-gradient(#262c2c calc(42px * var(--s)), #1e1e1e 0) !important; }
+.preview { background: #1b2150 !important; }
+.safari { background: #fff !important; }
+.bar { position: absolute; left: 0; top: 0; right: 0; overflow: hidden; background: #fdfdfd; }
+.bar i { position: absolute; top: 0; left: 0; height: 100%; background-repeat: no-repeat; transition: opacity 0.12s; }
+/* The traffic lights show their signs when you point at them, as on a Mac. */
+.light { position: absolute; display: grid; place-items: center; translate: -50% -50%; border-radius: 50%; opacity: 0; transition: opacity 0.12s; width: calc(20px * var(--s)); height: calc(20px * var(--s)); min-width: 15px; min-height: 15px; color: #fff; }
+.light svg { width: 60%; height: 60%; stroke: currentColor; stroke-width: 2.4; fill: none; stroke-linecap: round; }
+.win[data-hot="close"] .light[data-light="close"], .win[data-hot="zoom"] .light[data-light="zoom"] { opacity: 1; }
+.light[data-light="close"] { background: #e0382f; }
+.light[data-light="zoom"] { background: #1a9c3a; }
+.shut { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 34px; height: 34px; margin: -17px; border-radius: 50%; background: rgb(16 19 26 / 0.86); color: #fff; opacity: 0; scale: 0.7; transition: opacity 0.14s, scale 0.3s var(--ease-spring); }
+.shut svg { width: 13px; height: 13px; stroke: currentColor; stroke-width: 2; fill: none; stroke-linecap: round; }
+.win[data-hot] .shut { opacity: 1; scale: 1; }
+.ring { position: absolute; left: 0; top: 0; opacity: 0; will-change: transform; pointer-events: none; transition: opacity 0.12s; }
+.ring, .ring [data-clip] { overflow: hidden; border-radius: calc(var(--corner) + var(--bw, 3px)); }
+.ring [data-clip] { position: absolute; inset: 0; }
+.ring .paint { overflow: visible; border-radius: 0; background: var(--ring, var(--color-accent)); transition: background-color 0.2s; }
+/* Icons cut from the picture of the real board. */
+.icon { display: inline-block; flex: none; width: var(--i, 18px); aspect-ratio: 1; border-radius: 24%; background-size: calc(var(--i, 18px) * 36.6667) auto; background-position: calc(var(--i, 18px) * (10.7222 + var(--n) * 2.1111) * -1) calc(var(--i, 18px) * -2.5556); }
+
+/* One slider for all three demos. --at runs from 0 to 1. */
+.range { appearance: none; height: 40px; margin: 0; background: none; cursor: pointer; border-radius: 999px; --fill: calc(11px + (100% - 22px) * var(--at)); }
+.range::-webkit-slider-runnable-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--color-ink) var(--fill), rgb(16 19 26 / 0.13) 0); }
+.range::-moz-range-track { height: 6px; border-radius: 6px; background: linear-gradient(90deg, var(--color-ink) var(--fill), rgb(16 19 26 / 0.13) 0); }
+.range::-webkit-slider-thumb { appearance: none; width: 22px; height: 22px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(16 19 26 / 0.14), 0 3px 8px -2px rgb(16 19 26 / 0.4); transition: scale 0.3s var(--ease-spring); }
+.range::-moz-range-thumb { width: 22px; height: 22px; border: 0; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(16 19 26 / 0.14), 0 3px 8px -2px rgb(16 19 26 / 0.4); }
+.range:active::-webkit-slider-thumb { scale: 1.15; }

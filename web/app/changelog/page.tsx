@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { PageHead } from "@/components/page-head";
 import { Inline } from "@/components/inline";
 import { releases } from "@/lib/content";
 import { date } from "@/lib/date";
@@ -9,22 +10,20 @@ export const metadata: Metadata = { title: "Changelog", description: "What chang
 export default function Changelog() {
   return (
     <main id="main" className="shell pt-20 pb-28 md:pt-24">
-      <h1 className="title">Changelog</h1>
-      <p className="lead mt-5 max-w-[52ch]">What changed in each version of Sash. Every build is on the <a href={RELEASES} className="link">releases page</a>.</p>
-      <ol className="mt-16">
+      <PageHead title={<>What is <em>new</em></>}>What changed in each version of Sash. Every build is on the <a href={RELEASES} className="link">releases page</a>.</PageHead>
+      <ol className="mx-auto mt-14 grid max-w-[920px] gap-20">
         {releases.map(r => (
-          <li key={r.version} id={`v${r.version}`} className="group grid scroll-mt-28 gap-x-12 md:grid-cols-[200px_1fr]">
-            <div className="pb-4 md:sticky md:top-28 md:self-start">
-              <p className="text-[40px] leading-none font-semibold tracking-[-0.045em] text-ink">{r.version}</p>
-              <time dateTime={r.date} className="mt-2 block text-[15px] text-quiet">{date(r.date)}</time>
+          <li key={r.version} id={`v${r.version}`} className="scroll-mt-28">
+            <div className="text-center">
+              <p className="font-display text-[clamp(64px,8vw,104px)] leading-none tracking-[-0.045em] text-ink">{r.version}</p>
+              <h2 className="heading mt-3">{r.title}</h2>
+              <time dateTime={r.date} className="mt-1 block text-[15px] text-quiet">{date(r.date)}</time>
             </div>
-            <div className="relative border-line pb-20 group-last:pb-0 md:border-l md:pl-12">
-              <span aria-hidden className="absolute top-3 -left-[5px] hidden size-[9px] rounded-full bg-accent ring-4 ring-page md:block" />
-              <h2 className="text-[27px] leading-tight font-semibold tracking-[-0.03em]">{r.title}</h2>
+            <div className="mt-10 grid gap-10 rounded-panel bg-white p-7 shadow-panel sm:p-10">
               {([["New", r.added], ["Fixed", r.fixed], ["Good to know", r.notes]] as const).map(([name, items]) => items && items.length > 0 && (
-                <section key={name} className="mt-9">
-                  <h3 className="heading">{name}</h3>
-                  <ul className={`mt-3 grid gap-x-12 gap-y-3 ${items.length > 5 ? "lg:grid-cols-2" : ""}`}>{items.map((t, i) => <li key={i} className="max-w-[60ch]"><Inline text={t} /></li>)}</ul>
+                <section key={name}>
+                  <h3 className="font-display text-[26px] tracking-[-0.02em] text-ink">{name}</h3>
+                  <ul className={`mt-3 grid gap-x-12 gap-y-3 text-[16px] ${items.length > 3 ? "md:grid-cols-2" : ""}`}>{items.map((t, i) => <li key={i}><Inline text={t} /></li>)}</ul>
                 </section>
               ))}
             </div>

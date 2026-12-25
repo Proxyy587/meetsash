@@ -3,14 +3,20 @@ import { GithubLogoIcon, ListIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
+import { GLOW, useGlide } from "@/lib/glide";
 import { REPO } from "@/lib/site";
 import { Download } from "./button";
 import { Logo } from "./logo";
 
-const LINKS = [["Features", "/#features"], ["Compare", "/compare"], ["Shortcuts", "/shortcuts"], ["Guides", "/guides"], ["Changelog", "/changelog"]] as const;
+const LINKS = [["Features", "/#features"], ["Try it", "/#try"], ["Compare", "/compare"], ["Shortcuts", "/shortcuts"], ["Guides", "/guides"], ["Changelog", "/changelog"]] as const;
+const HERE: Record<string, number> = { features: 0, try: 1, compare: 2 };
 
 export function Nav() {
-  const [open, setOpen] = useState(false), path = usePathname();
+  const [open, setOpen] = useState(false), [part, setPart] = useState<number | null>(null), path = usePathname();
+  const page = LINKS.findIndex(([, h]) => !h.includes("#") && (path === h || path.startsWith(`${h}/`) || (h === "/guides" && path === "/guide")));
+  const at = page >= 0 ? page : path === "/" ? part : null;
+  const { row, glow, to, back } = useGlide<HTMLElement>(at);
+
   useEffect(() => {
     if (!open) return;
     const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
@@ -18,26 +24,33 @@ export function Nav() {
     return () => removeEventListener("keydown", close);
   }, [open]);
 
-  const link = (href: string, text: string, className: string) => {
-    const here = href !== "/#features" && (path === href || path.startsWith(`${href}/`) || (href === "/guides" && path === "/guide"));
-    return <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={here ? "page" : undefined} className={`${className} ${here ? "text-ink" : "text-quiet"} transition-colors hover:text-ink`}>{text}</Link>;
-  };
+  // On the home page the mark follows the section in the middle of the screen.
+  useEffect(() => {
+    if (path !== "/") return;
+    const inside = new Set<string>();
+    const seen = new IntersectionObserver(list => {
+      list.forEach(e => { const n = (e.target as HTMLElement).dataset.nav!; if (e.isIntersecting) inside.add(n); else inside.delete(n); });
+      const now = [...inside].at(-1); setPart(now ? HERE[now] ?? null : null);
+    }, { rootMargin: "-45% 0px -54% 0px" });
+    document.querySelectorAll("[data-nav]").forEach(s => seen.observe(s));
+    return () => { seen.disconnect(); setPart(null); };
+  }, [path]);
 
   return (
-    <header className="sticky top-3 z-40 mx-auto h-14 w-[min(960px,100%-24px)]">
-      {/* The menu opens over the page, so nothing below it moves. */}
-      <div className="rounded-bar bg-panel shadow-bar">
-      <div className="flex h-14 items-center gap-1 pr-2 pl-4">
-        <Link href="/" aria-label="Sash, home" onClick={() => setOpen(false)} className="mr-auto rounded-key text-ink"><Logo className="h-7 w-auto" /></Link>
-        <nav aria-label="Main" className="hidden items-center text-[15px] font-medium md:flex">{LINKS.map(([t, h]) => link(h, t, "rounded-control px-3 py-2"))}</nav>
-        <a href={REPO} aria-label="Sash on GitHub" className="ml-1 grid size-10 place-items-center rounded-control text-ink transition-colors hover:bg-tint"><GithubLogoIcon size={21} weight="fill" /></a>
-        <Download size="small" className="ml-1" />
-        <button type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="grid size-10 place-items-center rounded-control text-ink md:hidden">
-          {open ? <XIcon size={21} weight="bold" /> : <ListIcon size={21} weight="bold" />}
-        </button>
+    <header className="sticky top-[18px] z-40 mx-auto mt-[18px] h-14 w-fit max-md:w-[calc(100%-24px)]">
+      <div className="flex h-14 items-center rounded-full bg-white pr-2 pl-5 shadow-bar">
+        <Link href="/" aria-label="Sash, home" onClick={() => setOpen(false)} className="mr-auto rounded-full text-ink md:mr-4"><Logo className="h-7 w-auto" /></Link>
+        <nav ref={row} aria-label="Main" onPointerLeave={back} onBlur={back} className="relative hidden items-center text-[14.5px] font-medium md:flex">
+          <span ref={glow} aria-hidden className={`${GLOW} bg-tint`} />
+          {LINKS.map(([text, href], i) => <Link key={href} href={href} data-glide aria-current={page === i ? "page" : at === i ? "true" : undefined} onPointerEnter={() => to(i)} onFocus={() => to(i)} className={`relative rounded-full px-3 py-2 whitespace-nowrap transition-colors duration-200 hover:text-ink ${at === i ? "text-ink" : "text-quiet"}`}>{text}</Link>)}
+        </nav>
+        <a href={REPO} aria-label="Sash on GitHub" className="grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-tint md:ml-1"><GithubLogoIcon size={20} weight="fill" /></a>
+        <Download small className="ml-1" />
+        <button type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="ml-1 grid size-10 place-items-center rounded-full text-ink md:hidden">{open ? <XIcon size={20} weight="bold" /> : <ListIcon size={20} weight="bold" />}</button>
       </div>
-      <nav id="menu" aria-label="Menu" hidden={!open} className="grid px-4 pb-4 text-[19px] font-medium md:hidden">{LINKS.map(([t, h]) => link(h, t, "py-2.5"))}</nav>
-      </div>
+      <nav id="menu" aria-label="Menu" inert={!open} className={`absolute inset-x-0 top-full mt-2 grid origin-top rounded-panel bg-white p-3 text-center text-[19px] font-medium shadow-bar transition-[opacity,transform] duration-300 ease-out md:hidden ${open ? "" : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"}`}>
+        {LINKS.map(([text, href], i) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={page === i ? "page" : undefined} className={`rounded-full py-2.5 active:bg-tint ${at === i ? "text-ink" : "text-quiet"}`}>{text}</Link>)}
+      </nav>
     </header>
   );
 }

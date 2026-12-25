@@ -1,14 +1,12 @@
-import { cap, spoken } from "@/lib/shortcuts";
+import { cap, code, spoken } from "@/lib/shortcuts";
 
-/** Key caps, read out in words. Pass key names such as "ctrl", "alt", "right" or "s". */
-export function Keys({ keys, className = "", dark = false }: { keys: string[]; className?: string; dark?: boolean }) {
+const CODES: Record<string, string> = { ctrl: "Control", alt: "Alt", shift: "Shift", cmd: "Meta" };
+
+/** Key caps, read out in words. Pass key names such as "ctrl", "alt", "right" or "s". A cap goes down when you press the real key. */
+export function Keys({ keys, className = "" }: { keys: string[]; className?: string }) {
   return (
     <span role="img" aria-label={spoken(keys)} className={`inline-flex gap-1 align-[-5px] whitespace-nowrap ${className}`}>
-      {keys.map((k, i) => (
-        <kbd key={i} aria-hidden className={`inline-grid h-6 min-w-6 place-items-center rounded-key px-1.5 font-sans text-[13px] leading-none font-medium ${dark ? "bg-white/12 text-white" : "bg-panel text-ink shadow-[0_0_0_1px_rgb(16_19_26/0.12),0_2px_0_rgb(16_19_26/0.1)]"}`}>
-          {cap(k)}
-        </kbd>
-      ))}
+      {keys.map((k, i) => <kbd key={i} aria-hidden data-key={CODES[k] ?? code(k)} className="cap">{cap(k)}</kbd>)}
     </span>
   );
 }

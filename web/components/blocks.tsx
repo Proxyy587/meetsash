@@ -1,15 +1,17 @@
 import type { Block } from "@/content/types";
 import { apps } from "@/lib/content";
+import { code } from "@/lib/shortcuts";
 import { AppTable } from "./app-table";
 import { Inline } from "./inline";
 
 const NAMES: Record<string, string> = { "⌃": "Control", "⌥": "Option", "⇧": "Shift", "⌘": "Command", "←": "Left Arrow", "→": "Right Arrow", "↑": "Up Arrow", "↓": "Down Arrow", "\\": "Backslash" };
-const Cap = ({ k }: { k: string }) => <kbd className="inline-grid h-6 min-w-6 place-items-center rounded-key bg-panel px-1.5 font-sans text-[13px] leading-none font-medium text-ink shadow-[0_0_0_1px_rgb(16_19_26/0.12),0_2px_0_rgb(16_19_26/0.1)]"><span aria-hidden={k in NAMES}>{k}</span>{k in NAMES && <span className="sr-only">{NAMES[k]}</span>}</kbd>;
+const KEYS: Record<string, string> = { "⌃": "Control", "⌥": "Alt", "⇧": "Shift", "⌘": "Meta", "←": "ArrowLeft", "→": "ArrowRight", "↑": "ArrowUp", "↓": "ArrowDown", Space: "Space" };
+const Cap = ({ k }: { k: string }) => <kbd data-key={KEYS[k] ?? code(k.toLowerCase())} className="cap"><span aria-hidden={k in NAMES}>{k}</span>{k in NAMES && <span className="sr-only">{NAMES[k]}</span>}</kbd>;
 
 export function Blocks({ blocks }: { blocks: Block[] }) {
   return blocks.map((b, i) => {
     switch (b.type) {
-      case "h2": return <h2 key={i} id={b.id} className="mt-14 scroll-mt-28 text-[27px] leading-tight font-semibold tracking-[-0.03em] first:mt-0">{b.text}</h2>;
+      case "h2": return <h2 key={i} id={b.id} className="mt-14 scroll-mt-28 font-display text-[32px] leading-[1.15] tracking-[-0.02em] first:mt-0">{b.text}</h2>;
       case "p": return <p key={i} className="mt-4"><Inline text={b.text} /></p>;
       case "list": { const L = b.ordered ? "ol" : "ul"; return <L key={i} className={`mt-4 grid gap-2 pl-6 marker:text-quiet ${b.ordered ? "list-decimal" : "list-disc"}`}>{b.items.map((t, n) => <li key={n} className="pl-1"><Inline text={t} /></li>)}</L>; }
       case "note": return <p key={i} className="mt-6 rounded-control bg-tint px-5 py-4 text-[16px] text-ink"><Inline text={b.text} /></p>;
@@ -22,7 +24,7 @@ export function Blocks({ blocks }: { blocks: Block[] }) {
           </table>
         </div>
       );
-      case "app-table": { const list = b.slugs === "all" ? apps : b.slugs.flatMap(s => apps.filter(a => a.slug === s)); return <div key={i} className="mt-8 xl:-mr-40"><AppTable apps={list} label="Window managers compared" /></div>; }
+      case "app-table": { const list = b.slugs === "all" ? apps : b.slugs.flatMap(s => apps.filter(a => a.slug === s)); return <div key={i} className="mt-8 xl:-mx-10"><AppTable apps={list} label="Window managers compared" /></div>; }
     }
   });
 }

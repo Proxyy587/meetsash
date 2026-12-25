@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-/* Radii: controls 10px, the menu bar 16px, pictures and panels 20px, key caps 6px. Nothing else.
+/* Radii: buttons, chips and the menu bar are pills, fields and notes 14px, pictures and panels 24px, key caps 7px. Nothing else.
    Layers: page 0, menu bar 40, dialogs use the browser's top layer. */
 @theme {
   --color-page: #f5f7fa;
@@ -15,14 +15,15 @@
   --color-night: #0b1020;
 
   --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-display: var(--font-newsreader), "New York", ui-serif, Georgia, serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
 
-  --radius-key: 6px;
-  --radius-control: 10px;
-  --radius-bar: 16px;
-  --radius-panel: 20px;
+  --radius-key: 7px;
+  --radius-control: 14px;
+  --radius-panel: 24px;
 
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: linear(0, 0.013 2%, 0.36 13%, 0.72 24%, 0.95 35%, 1.035 45%, 1.045 52%, 1.01 72%, 1);
   --shadow-panel: 0 0 0 1px rgb(16 19 26 / 0.07), 0 24px 48px -24px rgb(24 34 56 / 0.28);
   --shadow-bar: 0 0 0 1px rgb(16 19 26 / 0.07), 0 10px 28px -12px rgb(24 34 56 / 0.32);
 }
@@ -38,13 +39,31 @@
   @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 }
 
-@utility shell { width: min(1240px, 100% - 40px); margin-inline: auto; }
-@utility display { font-size: clamp(42px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.045em; font-weight: 600; }
-@utility title { font-size: clamp(32px, 3.9vw, 54px); line-height: 1.05; letter-spacing: -0.038em; font-weight: 600; }
-@utility heading { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.25; letter-spacing: -0.022em; font-weight: 600; }
-@utility lead { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
+@utility shell { width: min(1140px, 100% - 40px); margin-inline: auto; }
+@utility section { padding-block: clamp(68px, 8vw, 116px); }
+
+/* Type. Newsreader speaks the big lines, with one word in italics. Geist does everything else. */
+@utility title-display { font: 400 clamp(46px, 7vw, 92px) / 1.02 var(--font-display); letter-spacing: -0.035em; color: var(--color-ink); text-wrap: balance; }
+@utility title-section { font: 400 clamp(34px, 4.2vw, 52px) / 1.08 var(--font-display); letter-spacing: -0.025em; color: var(--color-ink); text-wrap: balance; }
+@utility heading { font-size: clamp(18px, 1.5vw, 20px); line-height: 1.35; letter-spacing: -0.018em; font-weight: 600; }
+@utility lead { font-size: clamp(17px, 1.5vw, 19px); line-height: 1.6; text-wrap: balance; }
 @utility link { color: var(--color-deep); font-weight: 500; text-decoration: underline; text-decoration-color: rgb(200 48 26 / 0.3); text-underline-offset: 3px; transition: text-decoration-color 0.2s; &:hover { text-decoration-color: currentColor; } }
-@utility section { padding-block: clamp(64px, 7.6vw, 108px); }
+
+/* Controls. Buttons press in, chips turn ink when chosen: use aria-pressed, aria-selected or aria-checked. */
+@utility btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 54px; padding-inline: 28px; border-radius: 999px; background: var(--color-ink); color: #fff; font-size: 16.5px; font-weight: 500; white-space: nowrap; transition: transform 0.35s var(--ease-spring), background-color 0.2s; &:hover { background: #2a303c; } &:active { transform: scale(0.96); } }
+@utility btn-quiet { display: inline-flex; align-items: center; justify-content: center; gap: 9px; height: 54px; padding-inline: 28px; border-radius: 999px; background: #fff; color: var(--color-ink); box-shadow: 0 0 0 1px rgb(16 19 26 / 0.08), 0 8px 24px -10px rgb(16 19 26 / 0.3); font-size: 16.5px; font-weight: 500; white-space: nowrap; transition: transform 0.35s var(--ease-spring), background-color 0.2s; &:hover { background: #f7f8fa; } &:active { transform: scale(0.96); } }
+@utility btn-small { height: 40px; padding-inline: 18px; font-size: 15px; }
+@utility chip {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding-inline: 17px; border-radius: 999px; background: #fff; color: var(--color-ink); box-shadow: 0 0 0 1px rgb(16 19 26 / 0.1); font-size: 15px; font-weight: 500; white-space: nowrap; cursor: pointer;
+  transition: transform 0.35s var(--ease-spring), background-color 0.2s, color 0.2s;
+  &:hover { background: var(--color-tint); } &:active { transform: scale(0.95); }
+  &:is([aria-pressed="true"], [aria-selected="true"], [aria-checked="true"]) { background: var(--color-ink); color: #fff; }
+}
+@layer components { :is(.title-display, .title-section) em { font-style: italic; } }
+
+/* Key caps go down when you point at them, or press the real key. */
+.cap { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 6px; border-radius: var(--radius-key); background: #fff; color: var(--color-ink); box-shadow: 0 0 0 1px rgb(16 19 26 / 0.12), 0 2px 0 rgb(16 19 26 / 0.12); font: 500 13px / 1 var(--font-sans); transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out), background-color 0.16s; }
+.cap:hover, .cap[data-down], .keys-press:hover .cap { transform: translateY(2px); background: var(--color-tint); box-shadow: 0 0 0 1px rgb(16 19 26 / 0.16), 0 0 0 rgb(16 19 26 / 0.12); }
 
 /* A window: nested boxes that only ever move, so a changing size never touches layout. See lib/pane.ts. */
 .pane { position: absolute; left: 0; top: 0; will-change: transform; }
@@ -57,14 +76,6 @@
 .pane[data-on] > .pane-ring { opacity: 1; }
 .pane-body .clip .clip .clip { background: #dfe5ec; }
 .pane img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; user-select: none; -webkit-user-drag: none; }
-
-/* The film stands a little sunk in the grass and rises with the first scroll. */
-@supports (animation-timeline: scroll()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .rise { animation: rise linear both; animation-timeline: scroll(); animation-range: 0 420px; }
-    @keyframes rise { from { transform: translateY(36px); } }
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -83,11 +94,11 @@ summary::-webkit-details-marker { display: none; }
 
 /* The user guide, which is written straight in the page. */
 .prose section + section { margin-top: 56px; }
-.prose h2 { font-size: 27px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 600; scroll-margin-top: 112px; }
+.prose h2 { font: 400 32px / 1.15 var(--font-display); letter-spacing: -0.02em; scroll-margin-top: 112px; }
 .prose h3 { margin-top: 26px; font-size: 18px; letter-spacing: -0.015em; font-weight: 600; }
 .prose p { margin-top: 14px; }
 .prose h3 + p { margin-top: 4px; }
 .prose ol { margin-top: 14px; padding-left: 24px; list-style: decimal; display: grid; gap: 8px; }
 .prose li::marker { color: var(--color-quiet); }
 .prose p code { padding: 2px 6px; border-radius: 6px; background: var(--color-tint); color: var(--color-ink); font: 0.86em var(--font-mono); }
-.prose .note { margin-top: 22px; padding: 16px 20px; border-radius: 10px; background: var(--color-tint); color: var(--color-ink); font-size: 16px; }
+.prose .note { margin-top: 22px; padding: 16px 20px; border-radius: var(--radius-control); background: var(--color-tint); color: var(--color-ink); font-size: 16px; }

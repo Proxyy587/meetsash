@@ -1,28 +1,33 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
-import { AppTable } from "@/components/app-table";
 import { Download, Source } from "@/components/button";
 import { Chapters, type Chapter } from "@/components/chapters";
 import { Faq } from "@/components/faq";
 import { HeroFilm } from "@/components/hero-film";
-import { Models } from "@/components/models";
-import { Reveal } from "@/components/motion";
+import { OpenLab } from "@/components/open-lab";
+import { HeadToHead } from "@/components/head-to-head";
+import { Meadow } from "@/components/meadow";
 import { TryStrip } from "@/components/try-strip";
+import { Tune } from "@/components/tune";
 import { apps } from "@/lib/content";
-import { clip, picture } from "@/lib/media";
+import { type Media, clip, picture } from "@/lib/media";
 import { ISSUES, SITE, asset } from "@/lib/site";
 
 export const metadata: Metadata = { alternates: { canonical: `${SITE}/` } };
 
-const WINDOWS: [string, string][] = [["win-safari.webp", "Safari"], ["win-textedit.webp", "TextEdit"], ["win-terminal.webp", "Terminal"], ["win-preview.webp", "Preview"]];
-const SHORT = ["sash", "ribbon", "omniwm", "aerospace", "yabai", "amethyst", "rectangle"];
+const WINDOWS = ["safari", "textedit", "terminal", "preview"] as const;
+const RIVALS = ["ribbon", "omniwm", "aerospace", "yabai", "amethyst", "rectangle"];
+const STEPS = [
+  ["Drag Sash to Applications", "Open Sash.dmg and drop the app in the folder. Quit other window managers and turn off Stage Manager."],
+  ["Choose Open Anyway", "Sash is not notarised, so macOS blocks it once. Allow it in System Settings, under Privacy & Security."],
+  ["Turn on Accessibility", "macOS asks for this before any app can move windows. Sash starts by itself once it is on."],
+];
 
 const CHAPTERS: Omit<Chapter, "clip">[] = [
-  { id: "slide", name: "Slide", text: "Windows keep their order, so you learn where each one is." },
-  { id: "widths", name: "Widths", text: "Give an article room to read, then hand the space back." },
-  { id: "stack", name: "Stacks and tabs", text: "Keep two small windows together without using more of the row." },
-  { id: "layouts", name: "Layouts", text: "Compare a few windows side by side, then pick up where you left off." },
+  { id: "slide", name: "Slide", text: "Windows keep their order, so you learn where each one is.", keys: [{ keys: ["ctrl", "alt", "left"], does: "Goes to the window on the left" }, { keys: ["ctrl", "alt", "right"], does: "Goes to the window on the right" }, { keys: ["ctrl", "alt", "1"], does: "Jumps straight to the first column" }] },
+  { id: "widths", name: "Widths", text: "Give an article room to read, then hand the space back.", keys: [{ keys: ["ctrl", "alt", "r"], does: "Steps to the next width" }, { keys: ["ctrl", "alt", "f"], does: "Fills the screen, then goes back" }, { keys: ["ctrl", "alt", "b"], does: "Gives every column this width" }] },
+  { id: "stack", name: "Stacks", text: "Keep two small windows together without using more of the row.", keys: [{ keys: ["ctrl", "alt", "s"], does: "Puts this window under the one on its left" }, { keys: ["ctrl", "alt", "t"], does: "Turns the stack into tabs" }, { keys: ["ctrl", "alt", "shift", "s"], does: "Takes the window out again" }] },
+  { id: "layouts", name: "Layouts", text: "Compare a few windows side by side, then pick up where you left off.", keys: [{ keys: ["ctrl", "cmd", "2"], does: "Two side by side" }, { keys: ["ctrl", "cmd", "4"], does: "Four at once" }, { keys: ["ctrl", "cmd", "\\"], does: "Goes back to the strip, with your widths as they were" }] },
 ];
 
 const FAQ = [
@@ -35,134 +40,72 @@ const FAQ = [
   { q: "What do I need?", a: "macOS 14 or later, with Stage Manager turned off. Sash asks for one permission, Accessibility, so that it can see and move windows." },
 ];
 
-const like = (model: string, n: number) => { const names = apps.filter(a => a.model === model && !a.ours && a.name.split(" ").length === 1).slice(0, n).map(a => a.name); return names.length > 1 ? `${names.slice(0, -1).join(", ")} and ${names.at(-1)}` : names.join(); };
-
 export default function Home() {
-  const shots = WINDOWS.map(([file]) => picture(file, [1440, 1000])), names = WINDOWS.map(([, name]) => name);
-  const board = picture("board.webp", [1042, 532]), settings = picture("settings.webp", [1560, 1160]);
-  const sized = (height: number) => WINDOWS.map(([file]) => picture(`small/${file.replace(".webp", `-${height}.webp`)}`, [height, height]));
+  const shots = Object.fromEntries(WINDOWS.map(w => [w, picture(`win-${w}.webp`, [1440, 1000])])) as Record<(typeof WINDOWS)[number], Media>;
 
   return (
     <main id="main">
-      {/* The meadow is one picture in two layers. The film stands between them, and its lower edge sits at four fifths of the picture. */}
-      <section className="relative -mt-14 grid grid-rows-[4fr_1fr] overflow-hidden bg-[#8db9f2]">
+      <section className="relative isolate -mt-[74px] h-svh max-h-[1100px] min-h-[620px] overflow-hidden bg-[#a9cbea] text-center">
         <Meadow />
-        <div className="shell relative pt-[122px] md:pt-[134px]">
-          <div className="grid gap-x-10 gap-y-6 lg:grid-cols-[1fr_340px] lg:items-end">
-            <h1 className="display">Open another window. <span className="md:block">Nothing shrinks.</span></h1>
-            <div>
-              <p className="lead text-ink">Sash is a free window manager for Mac. Your windows sit on one long strip that slides under the screen.</p>
-              <p className="mt-5 flex gap-3"><Download /><Source /></p>
-            </div>
-          </div>
-          <div className="mt-9 md:mt-11"><HeroFilm clip={clip("hero", [1920, 1200])} /></div>
-        </div>
-        <Meadow front />
-      </section>
-
-      <section id="features" className="section overflow-x-clip">
-        <div className="shell">
-          <h2 className="title">What happens when you open a window</h2>
-          <Models shots={sized(860)} small={sized(400)} names={names} wallpaper={asset("/scene/dusk.webp")} like={{ snapping: `Like ${like("snapping", 2)}.`, tiling: `Like ${like("tiling", 3)}.` }} />
+        <div className="shell pointer-events-none relative pt-[clamp(112px,16.5vh,150px)] *:pointer-events-auto md:pt-[clamp(150px,21vh,230px)]">
+          <h1 className="title-display mx-auto w-fit">Room for every <em>window.</em></h1>
+          <p className="lead mx-auto mt-[18px] w-fit max-w-[33em] text-[#232936] md:mt-6">Your Mac windows sit on one long strip. Open another and nothing shrinks.</p>
+          <p className="mx-auto mt-7 flex w-fit flex-wrap justify-center gap-3 md:mt-9"><Download className="max-sm:px-5" /><Source className="max-sm:px-5" /></p>
+          <p className="mx-auto mt-5 w-fit text-[14px] text-[#2d3442]">Free and open source. macOS 14 or later.</p>
         </div>
       </section>
 
-      <section className="pb-[clamp(64px,7.6vw,108px)]">
-        <div className="shell">
-          <Reveal>
-            <h2 className="title">See it on a real desktop</h2>
-            <p className="lead mt-4 max-w-[52ch]">Recorded on a Mac with real windows. Pick a chapter, or let it run.</p>
-          </Reveal>
+      <section className="shell relative -mt-[clamp(56px,11.5svh,112px)]"><HeroFilm clip={clip("hero", [1920, 1200])} /></section>
+
+      <div id="features" data-nav="features">
+        <OpenLab shots={shots} />
+        <section className="shell pb-[clamp(68px,8vw,116px)]">
+          <h2 className="title-section text-center">See it on a <em>real</em> desktop.</h2>
+          <p className="lead mx-auto mt-4 max-w-[48ch] text-center">Recorded on a Mac with real windows. Drag a bar to go through it at your own pace.</p>
           <Chapters chapters={CHAPTERS.map(c => ({ ...c, clip: clip(c.id) }))} />
-        </div>
-      </section>
+        </section>
+      </div>
 
-      <section className="bg-tint py-[clamp(64px,6.4vw,92px)]">
+      <div data-nav="try"><TryStrip shots={shots} /></div>
+
+      <Tune shots={shots} />
+
+      <section data-nav="compare" className="section overflow-x-clip">
         <div className="shell text-center">
-          <h2 className="title">Try the strip</h2>
-          <p className="lead mx-auto mt-4 max-w-[60ch]">This page is the screen. Drag the row<span className="pointer-coarse:hidden">, click a window, or use the arrow keys.</span><span className="hidden pointer-coarse:inline"> or tap a window.</span></p>
+          <h2 className="title-section">Head to <em>head</em>.</h2>
+          <p className="lead mx-auto mt-4 max-w-[52ch]">We make Sash, so check the sources. Every fact links to one in the full comparison.</p>
+          <HeadToHead ours={apps.find(a => a.ours)!} rivals={RIVALS.flatMap(s => apps.filter(a => a.slug === s))} />
+          <p className="mt-9"><Link href="/compare" className="btn-quiet">Compare all {apps.length} apps</Link></p>
         </div>
-        <TryStrip shots={shots} names={names} />
       </section>
 
-      <section className="section">
+      <section data-nav="install" className="section bg-tint text-center">
         <div className="shell">
-          <div className="grid gap-x-14 gap-y-14 lg:grid-cols-[5fr_7fr] lg:items-end">
-            <div className="flex h-full flex-col justify-between gap-12">
-              <h2 className="title">Small enough to forget, easy to change</h2>
-              <Reveal>
-                <Shot shot={board} alt="The Sash board, with widths and layouts to choose from" />
-                <h3 className="heading mt-6">A board in the menu bar</h3>
-                <p className="mt-1.5 max-w-[44ch]">Pick a width or a layout with the mouse, and see which apps will fill it.</p>
-              </Reveal>
-            </div>
-            <Reveal delay={0.08}>
-              <Shot shot={settings} alt="The Sash settings window" />
-              <h3 className="heading mt-6">Settings you can read</h3>
-              <p className="mt-1.5 max-w-[62ch]">Change any shortcut, gap or app rule. It is all kept in one text file, and edits apply when you save it.</p>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
-      <section className="pb-[clamp(64px,7.6vw,108px)]">
-        <div className="shell">
-          <h2 className="title max-w-[20ch]">How it compares</h2>
-          <p className="lead mt-4 max-w-[56ch]">We make Sash, so check the sources. The full comparison links to them and says what each app does better.</p>
-          <div className="mt-10"><AppTable apps={SHORT.flatMap(s => apps.filter(a => a.slug === s))} label="Sash and six other window managers" /></div>
-          <Link href="/compare" className="link mt-8 inline-flex items-center gap-2">Compare all {apps.length} <ArrowRightIcon aria-hidden weight="bold" /></Link>
-        </div>
-      </section>
-
-      <section id="install" className="section bg-tint">
-        <div className="shell grid gap-x-16 gap-y-14 lg:grid-cols-[5fr_6fr]">
-          <div>
-            <h2 className="title">Free and open source</h2>
-            <p className="lead mt-4 max-w-[42ch]">No paid version, no account and no tracking. Read the code, change it, or share it.</p>
-            <p className="mt-7"><Source /></p>
-            <dl className="mt-12 flex gap-10 text-[15px]">
-              {[["1.9 MB", "download"], ["43 MB", "of memory"], ["0%", "CPU when idle"]].map(([n, t]) => <div key={t} className="flex flex-col-reverse"><dt>{t}</dt><dd className="text-[27px] leading-tight font-semibold tracking-[-0.035em] text-ink">{n}</dd></div>)}
-            </dl>
-            <p className="mt-3 text-[14px] text-quiet">Measured on one M4 Mac. Yours will vary.</p>
-          </div>
-          <ol className="grid content-start gap-9">
-            {[
-              ["Drag Sash to Applications", "Open Sash.dmg and drop the app in the folder. Quit other window managers and turn off Stage Manager."],
-              ["Choose Open Anyway", "Sash is not notarised by Apple, so macOS blocks it the first time. Go to System Settings, Privacy & Security, and allow it there."],
-              ["Turn on Accessibility", "macOS asks for this before any app can move windows. Sash starts by itself once it is on."],
-            ].map(([t, d], i) => (
-              <li key={t} className="grid grid-cols-[44px_1fr] gap-x-4">
-                <span aria-hidden className="grid size-11 place-items-center rounded-control bg-ink text-[17px] font-semibold text-white">{i + 1}</span>
-                <div><h3 className="heading pt-2">{t}</h3><p className="mt-2 max-w-[50ch]">{d}</p></div>
+          <h2 className="title-section">Free and <em>open</em>.</h2>
+          <p className="lead mx-auto mt-4 max-w-[46ch]">No paid version, no account and no tracking. Read the code, change it, or share it.</p>
+          <p className="mt-8 flex flex-wrap justify-center gap-3"><Download className="max-sm:px-5" /><Source className="max-sm:px-5" /></p>
+          <dl className="mx-auto mt-14 grid max-w-[760px] grid-cols-3 gap-4">
+            {[["1.9 MB", "download"], ["43 MB", "of memory"], ["0%", "CPU when idle"]].map(([n, t]) => <div key={t} className="flex flex-col-reverse gap-1"><dt className="text-[15px]">{t}</dt><dd className="font-display text-[clamp(32px,5vw,60px)] leading-none tracking-[-0.035em] text-ink">{n}</dd></div>)}
+          </dl>
+          <p className="mt-4 text-[14px] text-quiet">Measured on one M4 Mac. Yours will vary.</p>
+          <ol className="mx-auto mt-16 grid gap-x-10 gap-y-10 md:grid-cols-3">
+            {STEPS.map(([t, d], i) => (
+              <li key={t}>
+                <span aria-hidden className="mx-auto grid size-11 place-items-center rounded-full bg-white font-display text-[22px] text-ink shadow-[0_0_0_1px_rgb(16_19_26/0.08)]">{i + 1}</span>
+                <h3 className="heading mt-4">{t}</h3><p className="mx-auto mt-1.5 max-w-[34ch] text-[16px] leading-normal text-balance">{d}</p>
               </li>
             ))}
-            <li className="list-none pl-[60px]"><Link href="/guide" className="link">Read the user guide</Link></li>
           </ol>
+          <p className="mt-9"><Link href="/guide" className="link">Read the user guide</Link></p>
         </div>
       </section>
 
-      <section className="section">
-        <div className="mx-auto w-[min(760px,100%-40px)]">
-          <h2 className="title mb-8">Questions</h2>
+      <section data-nav="faq" className="section">
+        <div className="mx-auto w-[min(720px,100%-40px)]">
+          <h2 className="title-section mb-8 text-center">Good <em>questions</em>.</h2>
           <Faq items={FAQ} />
         </div>
       </section>
     </main>
   );
-}
-
-function Meadow({ front = false }: { front?: boolean }) {
-  const [wide, small] = front ? ["/scene/scene-front.webp", "/scene/scene-small-front.webp"] : ["/scene/scene.webp", "/scene/scene-small.webp"];
-  return (
-    <div aria-hidden className="pointer-events-none absolute inset-x-0 top-[80%] h-[max(100%,62.5vw)] -translate-y-[80%] max-md:h-[max(100%,125vw)]">
-      <picture>
-        <source media="(max-width: 767px)" srcSet={asset(small)} width={1200} height={front ? 510 : 1500} />
-        <img src={asset(wide)} width={2400} height={front ? 555 : 1500} alt="" fetchPriority={front ? "auto" : "high"} className={`absolute inset-x-0 bottom-0 w-full object-cover ${front ? "h-[37%] max-md:h-[34%]" : "h-full"}`} />
-      </picture>
-    </div>
-  );
-}
-
-function Shot({ shot, alt }: { shot: ReturnType<typeof picture>; alt: string }) {
-  return shot.src ? <img src={shot.src} width={shot.width} height={shot.height} alt={alt} loading="lazy" className="h-auto w-full drop-shadow-[0_24px_32px_rgb(24_34_56/0.2)]" /> : <div role="img" aria-label={alt} className="w-full rounded-panel bg-tint" style={{ aspectRatio: `${shot.width} / ${shot.height}` }} />;
 }
