@@ -1,3 +1,4 @@
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Blocks } from "@/components/blocks";
@@ -13,7 +14,7 @@ const find = async ({ params }: Props) => { const { slug } = await params; retur
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const g = await find(props);
-  return { title: g.title, description: g.summary, alternates: { canonical: `/meetsash/guides/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.summary, modifiedTime: g.updated } };
+  return { title: g.title, description: g.summary, alternates: { canonical: `${SITE}/guides/${g.slug}` }, openGraph: { type: "article", title: g.title, description: g.summary, modifiedTime: g.updated } };
 }
 
 export default async function GuidePage(props: Props) {

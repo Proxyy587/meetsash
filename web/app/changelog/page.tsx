@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Inline } from "@/components/inline";
 import { releases } from "@/lib/content";
 import { date } from "@/lib/date";
-import { RELEASES } from "@/lib/site";
+import { RELEASES, SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Changelog", description: "What changed in each version of Sash.", alternates: { canonical: "/meetsash/changelog" } };
+export const metadata: Metadata = { title: "Changelog", description: "What changed in each version of Sash.", alternates: { canonical: `${SITE}/changelog` } };
 
 export default function Changelog() {
   return (

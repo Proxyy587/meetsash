@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Contents } from "@/components/contents";
 import { Keys } from "@/components/keys";
-import { DOCS, DOWNLOAD, ISSUES, RELEASES } from "@/lib/site";
+import { DOCS, DOWNLOAD, ISSUES, RELEASES, SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "User guide", description: "Install Sash, move along the strip, set widths, build stacks, use layouts and script it.", alternates: { canonical: "/meetsash/guide" } };
+export const metadata: Metadata = { title: "User guide", description: "Install Sash, move along the strip, set widths, build stacks, use layouts and script it.", alternates: { canonical: `${SITE}/guide` } };
 
 const K = ({ k }: { k: string }) => <Keys keys={k.split(" ")} />;
 const B = ({ children }: { children: React.ReactNode }) => <strong className="font-semibold text-ink">{children}</strong>;

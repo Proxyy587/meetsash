@@ -24,3 +24,7 @@ pnpm check && pnpm build   # what GitHub runs
 - State limits next to the claim they limit.
 
 Comparisons, guides and the changelog are in `web/content/`.
+
+## Hosting
+
+GitHub Pages publishes every push to `main`. The site also runs on Vercel: import the repository and set **Root Directory** to `web`. `next.config.ts` picks the right address for each.

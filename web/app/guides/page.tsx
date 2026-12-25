@@ -1,9 +1,10 @@
+import { SITE } from "@/lib/site";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRightIcon } from "@phosphor-icons/react/ssr";
 import { guidePath, guides } from "@/lib/content";
 
-export const metadata: Metadata = { title: "Guides to window managers on Mac", description: "Short, plain guides to scrolling, tiling and snapping windows on a Mac, and how to get the most from Sash.", alternates: { canonical: "/meetsash/guides" } };
+export const metadata: Metadata = { title: "Guides to window managers on Mac", description: "Short, plain guides to scrolling, tiling and snapping windows on a Mac, and how to get the most from Sash.", alternates: { canonical: `${SITE}/guides` } };
 
 const GROUPS = [["Learn", "How the different kinds work"], ["Compare", "Which one fits you"], ["Use", "Getting more from Sash"]] as const;
 

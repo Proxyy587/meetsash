@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import { Keys } from "@/components/keys";
 import { ShortcutBoard } from "@/components/shortcut-board";
 import { ACTIONS } from "@/lib/shortcuts";
-import { DOCS } from "@/lib/site";
+import { DOCS, SITE } from "@/lib/site";
 
-export const metadata: Metadata = { title: "Shortcuts", description: `All ${ACTIONS.length} Sash shortcuts in four styles, with a keyboard that shows you where the keys are.`, alternates: { canonical: "/meetsash/shortcuts" } };
+export const metadata: Metadata = { title: "Shortcuts", description: `All ${ACTIONS.length} Sash shortcuts in four styles, with a keyboard that shows you where the keys are.`, alternates: { canonical: `${SITE}/shortcuts` } };
 
 const HAND: [React.ReactNode, string][] = [
   [<>Hold <Keys keys={["alt"]} /> and scroll with two fingers</>, "Slides the strip"],

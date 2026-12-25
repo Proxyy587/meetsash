@@ -4,12 +4,12 @@ import { CompareList } from "@/components/compare-list";
 import { checked } from "@/content/apps";
 import { apps, guidePath, guides } from "@/lib/content";
 import { date } from "@/lib/date";
-import { ISSUES } from "@/lib/site";
+import { ISSUES, SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Mac window managers compared",
   description: `${apps.length} window managers for Mac side by side: what happens when a window opens, price, macOS version, and System Integrity Protection, with sources.`,
-  alternates: { canonical: "/meetsash/compare" },
+  alternates: { canonical: `${SITE}/compare` },
 };
 
 export default function Compare() {
