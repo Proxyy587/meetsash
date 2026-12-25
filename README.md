@@ -16,6 +16,8 @@
   &nbsp;·&nbsp;
   <a href="https://proxyy587.github.io/meetsash/">Website</a>
   &nbsp;·&nbsp;
+  <a href="https://proxyy587.github.io/meetsash/compare">Compare</a>
+  &nbsp;·&nbsp;
   <a href="docs/shortcuts.md">Shortcuts</a>
   &nbsp;·&nbsp;
   <a href="docs/configuration.md">Settings file</a>
@@ -25,14 +27,13 @@
 
 Your windows sit side by side on one long strip that slides under the screen. Open another window and it lands beside the one you are using. Nothing else shrinks to make room.
 
-```
-                 ┌───────── screen ─────────┐
-  ┌───────────┐  │ ┌───────────┐ ┌────────┐ │  ┌──────────────┐
-  │   Mail    │  │ │  Browser  │ │ Editor │ │  │    Notes     │
-  └───────────┘  │ └───────────┘ └────────┘ │  └──────────────┘
-                 └──────────────────────────┘
-                     ←  the strip slides  →
-```
+<p align="center">
+  <a href="https://proxyy587.github.io/meetsash/">
+    <img src="web/public/media/hero.webp" alt="Three real Mac windows side by side on a Sash strip, with more past the edge of the screen" width="880">
+  </a>
+  <br>
+  <a href="https://proxyy587.github.io/meetsash/">Watch it move</a>
+</p>
 
 macOS 14 or later. One app for Apple silicon and Intel. MIT licensed.
 
@@ -95,7 +96,7 @@ macOS ties the Accessibility permission to the exact build. After installing a n
 
 | | |
 | --- | --- |
-| Download | 1.8 MB |
+| Download | 1.9 MB |
 | App | 3.5 MB |
 | Memory | about 43 MB |
 | CPU when idle | 0% |

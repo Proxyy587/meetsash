@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Radii: controls 10px, the menu bar 16px, pictures and panels 20px, key caps 6px. Nothing else.
+   Layers: page 0, menu bar 40, dialogs use the browser's top layer. */
+@theme {
+  --color-page: #f5f7fa;
+  --color-tint: #e9edf2;
+  --color-panel: #fcfdfe;
+  --color-ink: #10131a;
+  --color-body: #474f5c;
+  --color-quiet: #5b6472;
+  --color-line: rgb(16 19 26 / 0.1);
+  --color-accent: #f2452d;
+  --color-deep: #c8301a;
+  --color-night: #0b1020;
+
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "SF Pro Text", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+
+  --radius-key: 6px;
+  --radius-control: 10px;
+  --radius-bar: 16px;
+  --radius-panel: 20px;
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-panel: 0 0 0 1px rgb(16 19 26 / 0.07), 0 24px 48px -24px rgb(24 34 56 / 0.28);
+  --shadow-bar: 0 0 0 1px rgb(16 19 26 / 0.07), 0 10px 28px -12px rgb(24 34 56 / 0.32);
+}
+
+@layer base {
+  html { scroll-padding-top: 104px; -webkit-text-size-adjust: 100%; }
+  body { background: var(--color-page); color: var(--color-body); font-size: 17px; line-height: 1.6; letter-spacing: -0.006em; -webkit-font-smoothing: antialiased; }
+  h1, h2, h3 { color: var(--color-ink); text-wrap: balance; }
+  p { text-wrap: pretty; }
+  button, summary, select, [role="tab"] { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--color-deep); outline-offset: 3px; }
+  ::selection { background: rgb(242 69 45 / 0.22); }
+  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+}
+
+@utility shell { width: min(1240px, 100% - 40px); margin-inline: auto; }
+@utility display { font-size: clamp(42px, 5.6vw, 80px); line-height: 1; letter-spacing: -0.045em; font-weight: 600; }
+@utility title { font-size: clamp(32px, 3.9vw, 54px); line-height: 1.05; letter-spacing: -0.038em; font-weight: 600; }
+@utility heading { font-size: clamp(20px, 1.7vw, 23px); line-height: 1.25; letter-spacing: -0.022em; font-weight: 600; }
+@utility lead { font-size: clamp(17px, 1.4vw, 19px); line-height: 1.55; }
+@utility link { color: var(--color-deep); font-weight: 500; text-decoration: underline; text-decoration-color: rgb(200 48 26 / 0.3); text-underline-offset: 3px; transition: text-decoration-color 0.2s; &:hover { text-decoration-color: currentColor; } }
+@utility section { padding-block: clamp(64px, 7.6vw, 108px); }
+
+/* A window: nested boxes that only ever move, so a changing size never touches layout. See lib/pane.ts. */
+.pane { position: absolute; left: 0; top: 0; will-change: transform; }
+.pane > *, .pane .clip { position: absolute; inset: 0; border-radius: var(--corner, 10px); }
+.pane .clip, .pane-ring, .pane-body { overflow: hidden; }
+.pane-shade { transform-origin: 0 0; box-shadow: 0 0 0 0.5px rgb(16 19 26 / 0.24), var(--drop, 0 18px 34px -14px rgb(18 26 46 / 0.5)); }
+.pane > .pane-ring { inset: -3px; border-radius: calc(var(--corner, 10px) + 3px); opacity: 0; transition: opacity 0.3s; }
+.pane-ring .clip { border-radius: calc(var(--corner, 10px) + 3px); }
+.pane-ring .clip .clip .clip { background: var(--color-accent); }
+.pane[data-on] > .pane-ring { opacity: 1; }
+.pane-body .clip .clip .clip { background: #dfe5ec; }
+.pane img { position: absolute; left: 0; top: 0; max-width: none; transform-origin: 0 0; pointer-events: none; user-select: none; -webkit-user-drag: none; }
+
+/* The film stands a little sunk in the grass and rises with the first scroll. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .rise { animation: rise linear both; animation-timeline: scroll(); animation-range: 0 420px; }
+    @keyframes rise { from { transform: translateY(36px); } }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  [data-reveal] { opacity: 1 !important; transform: none !important; }
+}
+
+dialog.film { margin: auto; padding: 0; border: 0; background: none; width: min(1600px, 100vw - 48px, (100dvh - 48px) * 1.6); max-width: none; max-height: none; opacity: 0; transform: scale(0.97); transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out), overlay 0.35s allow-discrete, display 0.35s allow-discrete; }
+dialog.film[open] { opacity: 1; transform: none; }
+@starting-style { dialog.film[open] { opacity: 0; transform: scale(0.97); } }
+dialog.film::backdrop { background: rgb(11 16 32 / 0.86); }
+
+details.fold::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.35s var(--ease-out), opacity 0.35s, content-visibility 0.35s allow-discrete; }
+details.fold[open]::details-content { height: auto; opacity: 1; }
+:root { interpolate-size: allow-keywords; }
+summary::-webkit-details-marker { display: none; }
+
+/* The user guide, which is written straight in the page. */
+.prose section + section { margin-top: 56px; }
+.prose h2 { font-size: 27px; line-height: 1.2; letter-spacing: -0.03em; font-weight: 600; scroll-margin-top: 112px; }
+.prose h3 { margin-top: 26px; font-size: 18px; letter-spacing: -0.015em; font-weight: 600; }
+.prose p { margin-top: 14px; }
+.prose h3 + p { margin-top: 4px; }
+.prose ol { margin-top: 14px; padding-left: 24px; list-style: decimal; display: grid; gap: 8px; }
+.prose li::marker { color: var(--color-quiet); }
+.prose p code { padding: 2px 6px; border-radius: 6px; background: var(--color-tint); color: var(--color-ink); font: 0.86em var(--font-mono); }
+.prose .note { margin-top: 22px; padding: 16px 20px; border-radius: 10px; background: var(--color-tint); color: var(--color-ink); font-size: 16px; }

@@ -234,6 +234,9 @@ final class AppController: NSObject, NSApplicationDelegate, ObservableObject {
             w.isReleasedWhenClosed = false; w.delegate = self
             settings = w
         }
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["SASH_SETTINGS_BEHIND"] != nil { settings?.orderBack(nil); return }
+        #endif
         NSApp.activate()
         settings?.makeKeyAndOrderFront(nil)
     }

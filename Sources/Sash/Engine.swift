@@ -1104,7 +1104,7 @@ final class Engine: NSObject, ObservableObject {
 
     func icon(_ pid: pid_t) -> NSImage? {
         #if DEBUG
-        if pretending { return NSRunningApplication(processIdentifier: pid)?.icon }
+        if pretending { return NSWorkspace.shared.urlForApplication(withBundleIdentifier: Self.sample[Int(pid)]).map { NSWorkspace.shared.icon(forFile: $0.path) } }
         #endif
         return apps[pid]?.icon
     }
@@ -1157,12 +1157,11 @@ final class Engine: NSObject, ObservableObject {
 
     #if DEBUG
     private var pretending = false
-    /// Fills the board with running apps' icons, for drawing it without managing anything.
+    private static let sample = ["com.apple.Safari", "com.apple.TextEdit", "com.apple.Preview", "com.apple.Terminal"]
+    /// Fills the board with a few Apple apps' icons, for drawing it without managing anything.
     func pretend() {
         pretending = true
-        let apps = NSWorkspace.shared.runningApplications.filter { $0.activationPolicy == .regular }.prefix(4)
-        snapshot = Snapshot(running: true, items: apps.enumerated().map { .init(id: WindowID($0.offset + 1), pid: $0.element.processIdentifier, title: "Window \($0.offset + 1)") },
-                            focused: 2, ratio: 0.5)
+        snapshot = Snapshot(running: true, items: Self.sample.indices.map { .init(id: WindowID($0 + 1), pid: pid_t($0), title: "Window \($0 + 1)") }, focused: 1, ratio: 0.5)
     }
 
     private(set) var timingReport = ""

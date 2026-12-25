@@ -1,0 +1,32 @@
+import type { Metadata, Viewport } from "next";
+import { GeistSans } from "geist/font/sans";
+import { Footer } from "@/components/footer";
+import { Nav } from "@/components/nav";
+import { ORIGIN, SITE, asset } from "@/lib/site";
+import "./globals.css";
+
+const title = "Sash: a free scrolling window manager for Mac";
+const description = "Your Mac windows sit on one long strip that slides under the screen. Open another and none of the others shrink. Free and open source.";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(ORIGIN),
+  title: { default: title, template: "%s | Sash" },
+  description,
+  icons: { icon: asset("/brand/favicon.svg"), apple: asset("/brand/icon-512.png") },
+  openGraph: { type: "website", siteName: "Sash", title, description, url: SITE, images: [{ url: asset("/brand/social.png"), width: 1280, height: 640, alt: "Sash, a free window manager for Mac" }] },
+  twitter: { card: "summary_large_image" },
+};
+export const viewport: Viewport = { themeColor: "#6d9eea", colorScheme: "light" };
+
+export default function Layout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en-GB" className={GeistSans.variable} data-scroll-behavior="smooth">
+      <head><noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style></noscript></head>
+      <body>
+        <noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}"}</style></noscript>
+        <a href="#main" className="fixed top-3 left-3 z-40 -translate-y-20 rounded-control bg-panel px-4 py-2 font-medium text-ink focus:translate-y-0">Skip to content</a>
+        <Nav />{children}<Footer />
+      </body>
+    </html>
+  );
+}
