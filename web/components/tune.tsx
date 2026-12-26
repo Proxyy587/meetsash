@@ -129,7 +129,7 @@ export function Tune({ shots }: { shots: Shots }) {
   return (
     <section id="tune" className="section">
       <div className="shell text-center">
-        <h2 className="title-section">Make it <em>yours</em>.</h2>
+        <h2 className="title-section">Make it <em>yours</em></h2>
         <p className="lead mx-auto mt-4 max-w-[48ch]">Choose on the board and the desktop follows. Each setting is one line in a text file.</p>
       </div>
       <div className="shell mt-10 grid items-start gap-5 md:mt-12 lg:min-h-[830px] lg:grid-cols-[minmax(0,1.62fr)_minmax(0,1fr)]">

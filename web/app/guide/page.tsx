@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Contents } from "@/components/contents";
 import { PageHead } from "@/components/page-head";
 import { Keys } from "@/components/keys";
+import { Tune } from "@/components/tune";
+import { type Media, picture } from "@/lib/media";
 import { DOCS, DOWNLOAD, ISSUES, RELEASES, SITE } from "@/lib/site";
 
 export const metadata: Metadata = { title: "User guide", description: "Install Sash, move along the strip, set widths, build stacks, use layouts and script it.", alternates: { canonical: `${SITE}/guide` } };
@@ -90,8 +92,10 @@ open "sash://layout?name=2+1"`}</Code>
 ];
 
 export default function Guide() {
+  const shots = Object.fromEntries((["safari", "textedit", "terminal", "preview"] as const).map(w => [w, picture(`win-${w}.webp`, [1440, 1000])])) as Record<"safari" | "textedit" | "terminal" | "preview", Media>;
   return (
-    <main id="main" className="shell pt-20 pb-28 md:pt-24">
+    <main id="main" className="pt-20 pb-10 md:pt-24">
+      <div className="shell">
       <PageHead title={<>User <em>guide</em></>}>The keys here are the ones Sash starts with. If you picked another style, see <Link href="/shortcuts" className="link">every shortcut</Link>.</PageHead>
       <div className="mt-14 grid gap-x-10 gap-y-10 lg:grid-cols-[1fr_minmax(0,660px)_1fr]">
         <Contents items={PARTS.map(({ id, title }) => ({ id, text: title }))} />
@@ -99,6 +103,8 @@ export default function Guide() {
           {PARTS.map(p => <section key={p.id} aria-labelledby={p.id}><h2 id={p.id}>{p.title}</h2>{p.body}</section>)}
         </article>
       </div>
+      </div>
+      <Tune shots={shots} />
     </main>
   );
 }

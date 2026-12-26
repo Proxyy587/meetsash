@@ -8,14 +8,18 @@ import { REPO } from "@/lib/site";
 import { Download } from "./button";
 import { Logo } from "./logo";
 
-const LINKS = [["Features", "/#features"], ["Try it", "/#try"], ["Compare", "/compare"], ["Shortcuts", "/shortcuts"], ["Guides", "/guides"], ["Changelog", "/changelog"]] as const;
+const LINKS = [["See it", "/#features"], ["Try it", "/#try"], ["Compare", "/compare"], ["Shortcuts", "/shortcuts"], ["Guides", "/guides"], ["Changelog", "/changelog"]] as const;
 const HERE: Record<string, number> = { features: 0, try: 1, compare: 2 };
 
 export function Nav() {
-  const [open, setOpen] = useState(false), [part, setPart] = useState<number | null>(null), path = usePathname();
+  const [open, setOpen] = useState(false), [part, setPart] = useState<number | null>(null), path = usePathname().replace(/(\/index)?\.html$/, "") || "/";
   const page = LINKS.findIndex(([, h]) => !h.includes("#") && (path === h || path.startsWith(`${h}/`) || (h === "/guides" && path === "/guide")));
   const at = page >= 0 ? page : path === "/" ? part : null;
   const { row, glow, to, back } = useGlide<HTMLElement>(at);
+
+  // On the painted sky the bar is only text. It becomes a pill once you scroll past the headline.
+  const home = path === "/", [low, setLow] = useState(false), clear = home && !low && !open;
+  useEffect(() => { const read = () => setLow(scrollY > 60); read(); addEventListener("scroll", read, { passive: true }); return () => removeEventListener("scroll", read); }, [path]);
 
   useEffect(() => {
     if (!open) return;
@@ -38,15 +42,15 @@ export function Nav() {
 
   return (
     <header className="sticky top-[18px] z-40 mx-auto mt-[18px] h-14 w-fit max-md:w-[calc(100%-24px)]">
-      <div className="flex h-14 items-center rounded-full bg-white pr-2 pl-5 shadow-bar">
-        <Link href="/" aria-label="Sash, home" onClick={() => setOpen(false)} className="mr-auto rounded-full text-ink md:mr-4"><Logo className="h-7 w-auto" /></Link>
+      <div className={`flex h-14 items-center rounded-full pr-2 pl-5 transition-[background-color,box-shadow,color] duration-300 ${clear ? "text-white" : "bg-white text-ink shadow-bar"}`}>
+        <Link href="/" aria-label="Sash, home" onClick={() => setOpen(false)} className="mr-auto rounded-full md:mr-4"><Logo className="h-7 w-auto" /></Link>
         <nav ref={row} aria-label="Main" onPointerLeave={back} onBlur={back} className="relative hidden items-center text-[14.5px] font-medium md:flex">
-          <span ref={glow} aria-hidden className={`${GLOW} bg-tint`} />
-          {LINKS.map(([text, href], i) => <Link key={href} href={href} data-glide aria-current={page === i ? "page" : at === i ? "true" : undefined} onPointerEnter={() => to(i)} onFocus={() => to(i)} className={`relative rounded-full px-3 py-2 whitespace-nowrap transition-colors duration-200 hover:text-ink ${at === i ? "text-ink" : "text-quiet"}`}>{text}</Link>)}
+          <span ref={glow} aria-hidden className={`${GLOW} ${clear ? "bg-white/16" : "bg-tint"}`} />
+          {LINKS.map(([text, href], i) => <Link key={href} href={href} data-glide aria-current={page === i ? "page" : at === i ? "true" : undefined} onPointerEnter={() => to(i)} onFocus={() => to(i)} className={`relative rounded-full px-3 py-2 whitespace-nowrap transition-colors duration-200 ${clear ? "text-white" : `hover:text-ink ${at === i ? "text-ink" : "text-quiet"}`}`}>{text}</Link>)}
         </nav>
-        <a href={REPO} aria-label="Sash on GitHub" className="grid size-10 place-items-center rounded-full text-ink transition-colors hover:bg-tint md:ml-1"><GithubLogoIcon size={20} weight="fill" /></a>
-        <Download small className="ml-1" />
-        <button type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="ml-1 grid size-10 place-items-center rounded-full text-ink md:hidden">{open ? <XIcon size={20} weight="bold" /> : <ListIcon size={20} weight="bold" />}</button>
+        <a href={REPO} aria-label="Sash on GitHub" className={`grid size-10 place-items-center rounded-full transition-colors md:ml-1 ${clear ? "hover:bg-white/16" : "hover:bg-tint"}`}><GithubLogoIcon size={20} weight="fill" /></a>
+        <Download small className={`ml-1 ${clear ? "btn-light" : ""}`} />
+        <button type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="ml-1 grid size-10 place-items-center rounded-full md:hidden">{open ? <XIcon size={20} weight="bold" /> : <ListIcon size={20} weight="bold" />}</button>
       </div>
       <nav id="menu" aria-label="Menu" inert={!open} className={`absolute inset-x-0 top-full mt-2 grid origin-top rounded-panel bg-white p-3 text-center text-[19px] font-medium shadow-bar transition-[opacity,transform] duration-300 ease-out md:hidden ${open ? "" : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"}`}>
         {LINKS.map(([text, href], i) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={page === i ? "page" : undefined} className={`rounded-full py-2.5 active:bg-tint ${at === i ? "text-ink" : "text-quiet"}`}>{text}</Link>)}

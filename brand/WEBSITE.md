@@ -13,8 +13,9 @@ pnpm check && pnpm build   # what GitHub runs
 
 - **Type:** Newsreader at regular weight for large headings, with one word in italics. Geist for text and controls. Headings and media are centred; long text and tables are left-aligned.
 - **Colour:** cool light greys with one accent, vermilion. Use the darker vermilion for buttons and small text.
-- **Scenes:** the painted morning opens the home page and the dusk closes every page. Nothing else is decorated.
-- **Pictures:** real captures of Sash and real windows. No drawn app windows.
+- **The cable car line:** Sash as a picture. Each cabin is a window with its own width, they share one line, and when another joins none of them shrink. By day it opens the home page, at dusk it closes every page. Keep it to those two places and the not-found page.
+- **It moves like Sash:** drag it, throw it, or open and close cabins. The code is in `web/lib/ropeway.ts`, the art in `brand/scene/`.
+- **Pictures:** apart from the cabins, real captures of Sash and real windows. The pictures inside the captured Safari and Preview windows are ours.
 - **Motion:** 200 to 600 ms, transform and opacity only, and off when the reader asks for less motion.
 
 ## Words

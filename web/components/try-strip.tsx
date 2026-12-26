@@ -294,7 +294,7 @@ export function TryStrip({ shots }: { shots: Shots }) {
   return (
     <section id="try" className="section overflow-x-clip">
       <div className="shell text-center">
-        <h2 className="title-section">Try the <em>strip</em>.</h2>
+        <h2 className="title-section">Take it for a <em>ride</em></h2>
         <p className="lead mx-auto mt-4 max-w-[46ch]">Slide the windows, drag them, resize them. After each move you see the shortcut that does it in the app.</p>
       </div>
       <div ref={all} className="mt-10 md:mt-12">

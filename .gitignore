@@ -31,3 +31,4 @@ web/next-env.d.ts
 *.cer
 *.p8
 *.mobileprovision
+brand/scene/out/
