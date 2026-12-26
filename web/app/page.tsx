@@ -34,8 +34,8 @@ export default function Home() {
       <section className="relative isolate -mt-[74px] h-svh max-h-[1100px] min-h-[640px] text-center text-white">
         <Ropeway scene="day" alone fade="h-[14%] to-page" />
         <div className="shell pointer-events-none relative pt-[clamp(108px,15svh,150px)] [&_a]:pointer-events-auto">
-          <h1 className="title-display mx-auto w-fit text-white">Room for every <em>window</em></h1>
-          <p className="lead mx-auto mt-4 w-fit max-w-[36em] md:mt-5">Sash puts your Mac windows on one line that slides. Open another and nothing shrinks.</p>
+          <h1 className="title-display mx-auto w-fit text-white">Your Mac windows, <em>side by side</em></h1>
+          <p className="lead mx-auto mt-4 w-fit max-w-[35em] md:mt-5">Sash is a free app that lines up your open windows in one row. Slide to the one you need, instead of digging through a pile.</p>
           <p className="mx-auto mt-6 flex w-fit flex-wrap justify-center gap-3 md:mt-8"><Download className="btn-light max-sm:px-5" /><Source className="btn-clear max-sm:px-5" /></p>
         </div>
       </section>

@@ -10,7 +10,7 @@ import "./globals.css";
 const newsreader = Newsreader({ subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz"], variable: "--font-newsreader", display: "swap" });
 
 const title = "Sash: a free scrolling window manager for Mac";
-const description = "Your Mac windows sit on one long strip that slides under the screen. Open another and none of the others shrink. Free and open source.";
+const description = "Sash is a free Mac app that lines up your open windows side by side in one row. Slide to the one you need, instead of digging through a pile. Open source.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(ORIGIN),

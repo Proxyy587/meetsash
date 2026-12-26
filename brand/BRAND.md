@@ -57,7 +57,9 @@ Use the system font: SF Pro on Mac. On the website, Newsreader for large heading
 
 Plain, warm, short. Say what happens, then stop. No emoji.
 
+- Yes: "Sash is a free app that lines up your open windows in one row."
 - Yes: "Open another window. Nothing shrinks."
+- No: "Room for every window." It sounds nice and says nothing. The first line must tell a stranger what they get.
 - No: "Supercharge your workflow with next-generation tiling."
 
 Say "strip", "column" and "window". Say "free and open source", and link to the code.

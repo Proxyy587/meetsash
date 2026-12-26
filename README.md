@@ -8,7 +8,8 @@
 </p>
 
 <p align="center">
-  A free, open source scrolling window manager for Mac.
+  <b>Your Mac windows, side by side.</b><br>
+  Sash is a free, open source app that lines up your open windows in one row. Slide to the one you need, instead of digging through a pile.
 </p>
 
 <p align="center">
