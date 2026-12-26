@@ -76,6 +76,12 @@
   [data-m="grow"] { transform: scale(1.18); } [data-m="wide"] { transform: scaleX(1.3); transform-origin: left; }
 }
 
+/* The painted scene waits below the edge, then rises: clouds, towers, cable. The cabins follow in lib/ropeway.ts. */
+.rise { translate: 0 var(--from, 70%); opacity: 0; transition: translate var(--time, 1.5s) var(--ease-out) var(--wait, 0s), opacity var(--fade, 0.4s) linear var(--wait, 0s); }
+.strung { clip-path: inset(0 100% 0 0); transition: clip-path 0.9s var(--ease-out) 1s; }
+[data-in] .rise { translate: none; opacity: 1; }
+[data-in] .strung { clip-path: inset(0); }
+
 /* A window: nested boxes that only ever move, so a changing size never touches layout. See lib/pane.ts. */
 .pane { position: absolute; left: 0; top: 0; will-change: transform; }
 .pane > *, .pane .clip { position: absolute; inset: 0; border-radius: var(--corner, 10px); }

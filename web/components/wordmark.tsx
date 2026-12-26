@@ -43,8 +43,9 @@ export function Wordmark({ className = "" }: { className?: string }) {
 
   return (
     <svg ref={svg} viewBox="121 29 180 68" aria-hidden className={`cursor-grab touch-pan-y overflow-visible select-none data-held:cursor-grabbing ${className}`}>
+      <defs><linearGradient id="haze" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="30" y2="97"><stop stopColor="#f6dcd2" /><stop offset=".45" stopColor="#e3b3b8" /><stop offset="1" stopColor="#8f5590" /></linearGradient></defs>
       <rect x={90} y={25} width={242} height={76} fill="transparent" />
-      {GLYPHS.map((g, i) => <path key={i} fill="currentColor" d={g.d} />)}
+      {GLYPHS.map((g, i) => <path key={i} fill="url(#haze)" d={g.d} />)}
     </svg>
   );
 }

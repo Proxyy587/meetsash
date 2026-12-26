@@ -26,7 +26,7 @@ export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en-GB" className={`${GeistSans.variable} ${newsreader.variable}`} data-scroll-behavior="smooth">
       <body>
-        <noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}[data-fold]{grid-template-rows:1fr!important;opacity:1!important}"}</style></noscript>
+        <noscript><style>{"[data-reveal]{opacity:1!important;transform:none!important}[data-fold]{grid-template-rows:1fr!important;opacity:1!important}.rise:not([src*=pylon]){opacity:1;translate:none}"}</style></noscript>
         <a href="#main" className="fixed top-3 left-3 z-40 -translate-y-20 rounded-full bg-white px-5 py-2.5 font-medium text-ink shadow-bar focus:translate-y-0">Skip to content</a>
         <Nav />{children}<Footer /><KeyEcho />
       </body>

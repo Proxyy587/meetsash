@@ -10,7 +10,7 @@ export type Kind = keyof typeof KINDS;
 const AIR = 48, TALL = 270, GRIP = 25, SPACE = 40, GLIDE = 24;
 const FEWEST = 4, MOST = 14;
 
-interface Cabin { kind: Kind; el: HTMLElement; open: number; speed: number; goal: number; fall: number; fallen: number; swing: number; turn: number; wind: number }
+interface Cabin { kind: Kind; el: HTMLElement; open: number; speed: number; goal: number; fall: number; fallen: number; swing: number; turn: number; wind: number; /** Seconds until it leaves the clouds. */ late: number }
 export interface Parts { root: HTMLElement; row: HTMLElement; cable: SVGSVGElement; layers: { el: HTMLElement; pace: number; drift: number }[]; pylons: HTMLElement[]; /** The hook that shows where the next cabin will hang. */ hook: HTMLElement }
 export interface Setup { scene: "day" | "dusk"; start: Kind[]; /** How far down the cable hangs, from 0 to 1. */ hang: number; pylons: [number, number]; /** Windows come and go by themselves until someone takes over. */ alone?: boolean }
 
@@ -18,7 +18,7 @@ const mod = (a: number, b: number) => ((a % b) + b) % b;
 
 export function ropeway(p: Parts, set: Setup) {
   const still = calm(), cabins: Cabin[] = [], off = new AbortController(), o = { signal: off.signal };
-  let W = 0, H = 0, u = 1, y0 = 0, cam = 0, pace = still ? 0 : 1500, was = pace, space = SPACE, raf = 0, last = 0, time = 0, seen = true, aim: number | null = null, next = 0, rest = 2.2, opened = 0, over: Cabin | null = null, at: number | null = null, scrolled = scrollY;
+  let W = 0, H = 0, u = 1, y0 = 0, cam = 0, pace = still ? 0 : 420, was = pace, space = SPACE, raf = 0, last = 0, time = 0, seen = true, aim: number | null = null, next = 0, rest = 2.2, opened = 0, over: Cabin | null = null, at: number | null = null, scrolled = scrollY;
   let hold: { id: number; x: number; from: number; moved: number; at: number; hit: HTMLElement | null } | null = null;
 
   const wide = (c: Cabin) => (KINDS[c.kind] + space) * u * c.open;
@@ -36,7 +36,7 @@ export function ropeway(p: Parts, set: Setup) {
     // The lights work as they do on a window. Their signs show when you point at the cabin.
     hit.innerHTML = [["close", 23, "M2.6 2.6l4.8 4.8M7.4 2.6 2.6 7.4"], ["open", 53, "M5 1.8v6.4M1.8 5h6.4"]].map(([k, x, d]) => `<span data-light="${k}" class="absolute grid size-[26px] -translate-1/2 cursor-pointer place-items-center pointer-coarse:hidden" style="left:${x}px;top:15.5px"><svg viewBox="0 0 10 10" class="size-[13px] opacity-0 transition-[opacity,scale] duration-150 group-hover/cabin:opacity-100 [span:hover>&]:scale-140" fill="none" stroke="#2a2140" stroke-width="1.9" stroke-linecap="round"><path d="${d}"/></svg></span>`).join("");
     el.append(img, hit); p.row.append(el);
-    const c: Cabin = { kind, el, open, speed: 0, goal: 1, fall: open ? 0 : H - y0, fallen: 0, swing: 0, turn: 0, wind: Math.random() * 6 };
+    const c: Cabin = { kind, el, open, speed: 0, goal: 1, fall: open ? 0 : H - y0, fallen: 0, swing: 0, turn: 0, wind: Math.random() * 6, late: 0 };
     cabins.splice(at, 0, c);
     return c;
   };
@@ -78,6 +78,7 @@ export function ropeway(p: Parts, set: Setup) {
         c.open = Math.max(0, c.open); cam += (wide(c) - before) / 2;
         if (!c.goal && c.open < 0.01) { c.el.remove(); cabins.splice(i, 1); continue; }
       }
+      if (c.late > 0) { if (c.late < 60) c.late -= dt; continue; }
       const to = c.goal ? 0 : (H - y0) * 1.15; // Cabins come up out of the clouds, and go back into them.
       c.fallen += ((to - c.fall) * (c.goal ? 95 : 40) - c.fallen * 17) * dt; c.fall += c.fallen * dt; if (c.goal && c.fall < 0) { c.turn -= c.fallen * 0.05; c.fall = 0; c.fallen = 0; }
     }
@@ -158,9 +159,12 @@ export function ropeway(p: Parts, set: Setup) {
   p.root.addEventListener("pointerdown", down, o); p.root.addEventListener("pointermove", move, o); p.root.addEventListener("pointerup", up, o); p.root.addEventListener("pointercancel", up, o);
   p.root.addEventListener("wheel", wheel, { ...o, passive: false });
 
-  measure(); set.start.forEach((k, i) => add(k, i, 1));
+  // The first cabins wait in the clouds until enter() is called.
+  measure(); set.start.forEach((k, i) => { const c = add(k, i, 1); if (!still) { c.fall = (H - y0) * 1.15; c.late = 60; } });
+  p.root.style.setProperty("--drop", `${H - y0 + 60}px`);
+  const enter = () => { rest = 6; const xs = mids(), order = cabins.map((_, i) => i).sort((a, b) => xs[a] - xs[b]); cabins.forEach((c, i) => { if (c.late) { c.fall = (H - y0) * 1.15; c.late = 1.15 + order.indexOf(i) * 0.09; } }); wake(); };
   const fit = new ResizeObserver(() => { measure(); place(); wake(); }); fit.observe(p.root);
   const view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen) wake(); else { cancelAnimationFrame(raf); raf = 0; } }); view.observe(p.root);
   place(); wake();
-  return { stop: () => { off.abort(); fit.disconnect(); view.disconnect(); cancelAnimationFrame(raf); cabins.forEach(c => { c.el.remove(); }); } };
+  return { enter, stop: () => { off.abort(); fit.disconnect(); view.disconnect(); cancelAnimationFrame(raf); cabins.forEach(c => { c.el.remove(); }); } };
 }

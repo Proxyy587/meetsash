@@ -15,6 +15,7 @@ pnpm check && pnpm build   # what GitHub runs
 - **Colour:** cool light greys with one accent, vermilion. Use the darker vermilion for buttons and small text.
 - **The cable car line:** Sash as a picture. Each cabin is a window with its own width, they share one line, and when another joins none of them shrink. By day it opens the home page, at dusk it closes every page. Keep it to those two places and the not-found page.
 - **The picture is the control:** no panel of buttons under a demo. Point at the cable to hang a cabin, use a cabin's own lights to close it or open one beside it, drag or throw the line. The code is in `web/lib/ropeway.ts`, the art in `brand/scene/`.
+- **It opens from the clouds:** sky and headline first, then clouds, towers, cable and cabins, in about two seconds and only once the pictures are loaded. The footer does the same when you reach it.
 - **Sections show themselves:** *How it works* plays as you scroll, and its windows can be dragged at any time. The other sections run while they are in view and follow the pointer. Nothing waits for a click.
 - **Icons:** our own set in `web/components/glyph.tsx`, on a 24 point grid with one part in vermilion. Do not mix in another icon set.
 - **Pictures:** apart from the cabins, real captures of Sash and real windows. The pictures inside the captured Safari and Preview windows are ours.

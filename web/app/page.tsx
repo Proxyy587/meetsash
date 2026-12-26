@@ -54,7 +54,7 @@ export default function Home() {
           <h2 className="title-section">Three steps and it <em>runs</em></h2>
           <p className="lead mx-auto mt-4 max-w-[50ch]">A 1.9 MB download for macOS 14 or later. It used 43 MB of memory on our M4 Mac, and no processor time while idle.</p>
           <Install />
-          <p className="mt-10 flex flex-wrap justify-center gap-3"><Download /><Link href="/guide" className="btn-quiet">Read the user guide</Link></p>
+          <p className="mt-10 flex flex-wrap justify-center gap-3"><Download /><Link href="/guide" className="btn-quiet"><Glyph name="book" size={21} className="-ml-1" />Read the user guide</Link></p>
         </div>
       </section>
 
