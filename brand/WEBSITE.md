@@ -14,7 +14,9 @@ pnpm check && pnpm build   # what GitHub runs
 - **Type:** Newsreader at regular weight for large headings, with one word in italics. Geist for text and controls. Headings and media are centred; long text and tables are left-aligned.
 - **Colour:** cool light greys with one accent, vermilion. Use the darker vermilion for buttons and small text.
 - **The cable car line:** Sash as a picture. Each cabin is a window with its own width, they share one line, and when another joins none of them shrink. By day it opens the home page, at dusk it closes every page. Keep it to those two places and the not-found page.
-- **It moves like Sash:** drag it, throw it, or open and close cabins. The code is in `web/lib/ropeway.ts`, the art in `brand/scene/`.
+- **The picture is the control:** no panel of buttons under a demo. Point at the cable to hang a cabin, use a cabin's own lights to close it or open one beside it, drag or throw the line. The code is in `web/lib/ropeway.ts`, the art in `brand/scene/`.
+- **Sections show themselves:** *How it works* plays as you scroll, and its windows can be dragged at any time. The other sections run while they are in view and follow the pointer. Nothing waits for a click.
+- **Icons:** our own set in `web/components/glyph.tsx`, on a 24 point grid with one part in vermilion. Do not mix in another icon set.
 - **Pictures:** apart from the cabins, real captures of Sash and real windows. The pictures inside the captured Safari and Preview windows are ours.
 - **Motion:** 200 to 600 ms, transform and opacity only, and off when the reader asks for less motion.
 

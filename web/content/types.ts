@@ -1,3 +1,5 @@
+import type { GlyphName } from "@/components/glyph";
+
 export type Model = "scrolling" | "tiling" | "snapping" | "tiling + scrolling";
 export interface App {
   slug: string; name: string; model: Model; price: string; free: boolean; license: string; openSource: boolean;
@@ -16,4 +18,4 @@ export type Block =
   | { type: "app-table"; slugs: string[] | "all" };
 /** Inline markup in text: **bold**, [label](href), and `code` only. */
 export interface Guide { slug: string; title: string; summary: string; group: "Compare" | "Learn" | "Use"; updated: string; blocks: Block[]; faq?: { q: string; a: string }[] }
-export interface Release { version: string; date: string; title: string; added?: string[]; fixed?: string[]; notes?: string[] }
+export interface Release { version: string; date: string; title: string; added?: { icon: GlyphName; text: string }[]; fixed?: string[]; notes?: string[] }

@@ -1,0 +1,23 @@
+/* One loop of nine seconds for all three pictures, so the hand walks from step to step. It runs only while you can see it. */
+.steps { --t: 9s; }
+.steps * { animation-play-state: paused; }
+.steps[data-play] * { animation-play-state: running; }
+.app { animation: app var(--t) infinite cubic-bezier(0.6, 0, 0.3, 1); }
+.folder { animation: folder var(--t) infinite; }
+.grab { animation: grab var(--t) infinite cubic-bezier(0.6, 0, 0.3, 1); }
+.press { animation: press var(--t) infinite; }
+.push { animation: push var(--t) infinite cubic-bezier(0.6, 0, 0.3, 1); }
+.track { animation: track var(--t) infinite; }
+.knob { animation: knob var(--t) infinite cubic-bezier(0.6, 0, 0.3, 1); }
+.flip { animation: flip var(--t) infinite cubic-bezier(0.6, 0, 0.3, 1); }
+.ring { animation: ring var(--t) infinite cubic-bezier(0.6, 0, 0.2, 1); }
+@keyframes app { 0%, 7% { transform: none; opacity: 1; } 22% { transform: translateX(var(--go)); opacity: 1; } 26% { transform: translateX(var(--go)) scale(0.35); opacity: 0; } 27%, 94% { transform: scale(0.7); opacity: 0; } 98%, 100% { transform: none; opacity: 1; } }
+@keyframes folder { 0%, 21% { transform: none; } 25% { transform: scale(1.1); } 30%, 100% { transform: none; } }
+@keyframes grab { 0% { transform: translate(-26px, 44px); opacity: 0; } 5%, 8% { transform: none; opacity: 1; } 22%, 25% { transform: translateX(var(--go)); opacity: 1; } 31%, 100% { transform: translate(calc(var(--go) + 30px), 40px); opacity: 0; } }
+@keyframes press { 0%, 48% { transform: none; background: #fff; color: #10131a; } 50% { transform: scale(0.93); background: #e3e7ed; color: #10131a; } 53%, 94% { transform: none; background: #10131a; color: #fff; } 98%, 100% { background: #fff; color: #10131a; } }
+@keyframes push { 0%, 34% { transform: translate(-70px, 54px); opacity: 0; } 38% { opacity: 1; } 47%, 53% { transform: none; opacity: 1; } 61%, 100% { transform: translate(44px, 44px); opacity: 0; } }
+@keyframes track { 0%, 78% { background: #cdd3dc; } 81%, 95% { background: #f2452d; } 98%, 100% { background: #cdd3dc; } }
+@keyframes knob { 0%, 77% { transform: none; } 81%, 95% { transform: translateX(22px); } 98%, 100% { transform: none; } }
+@keyframes flip { 0%, 64% { transform: translate(-60px, 54px); opacity: 0; } 68% { opacity: 1; } 76%, 84% { transform: none; opacity: 1; } 92%, 100% { transform: translate(40px, 40px); opacity: 0; } }
+@keyframes ring { 0%, 29% { transform: none; } 34%, 60% { transform: translateX(calc(100% + 24px)); } 65%, 95% { transform: translateX(calc(200% + 48px)); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .grab, .push, .flip { opacity: 0; } .track { background: #f2452d; } .knob { transform: translateX(22px); } }

@@ -1,15 +1,15 @@
 "use client";
-import { GithubLogoIcon, ListIcon, XIcon } from "@phosphor-icons/react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { GLOW, useGlide } from "@/lib/glide";
 import { REPO } from "@/lib/site";
 import { Download } from "./button";
+import { Glyph } from "./glyph";
 import { Logo } from "./logo";
 
-const LINKS = [["See it", "/#features"], ["Try it", "/#try"], ["Compare", "/compare"], ["Shortcuts", "/shortcuts"], ["Guides", "/guides"], ["Changelog", "/changelog"]] as const;
-const HERE: Record<string, number> = { features: 0, try: 1, compare: 2 };
+const LINKS = [["How it works", "/#features"], ["Compare", "/compare"], ["Shortcuts", "/shortcuts"], ["Guides", "/guides"], ["Changelog", "/changelog"]] as const;
+const HERE: Record<string, number> = { features: 0, compare: 1, new: 4 };
 
 export function Nav() {
   const [open, setOpen] = useState(false), [part, setPart] = useState<number | null>(null), path = usePathname().replace(/(\/index)?\.html$/, "") || "/";
@@ -20,6 +20,14 @@ export function Nav() {
   // On the painted sky the bar is only text. It becomes a pill once you scroll past the headline.
   const home = path === "/", [low, setLow] = useState(false), clear = home && !low && !open;
   useEffect(() => { const read = () => setLow(scrollY > 60); read(); addEventListener("scroll", read, { passive: true }); return () => removeEventListener("scroll", read); }, [path]);
+
+  // A link to a section lands there at once on a fresh page. Later jumps on the same page glide.
+  useEffect(() => {
+    const at = location.hash.slice(1), to = at && document.getElementById(decodeURIComponent(at));
+    if (to && scrollY < 10) to.scrollIntoView();
+    const id = setTimeout(() => document.documentElement.setAttribute("data-smooth", ""), 600);
+    return () => clearTimeout(id);
+  }, []);
 
   useEffect(() => {
     if (!open) return;
@@ -48,9 +56,9 @@ export function Nav() {
           <span ref={glow} aria-hidden className={`${GLOW} ${clear ? "bg-white/16" : "bg-tint"}`} />
           {LINKS.map(([text, href], i) => <Link key={href} href={href} data-glide aria-current={page === i ? "page" : at === i ? "true" : undefined} onPointerEnter={() => to(i)} onFocus={() => to(i)} className={`relative rounded-full px-3 py-2 whitespace-nowrap transition-colors duration-200 ${clear ? "text-white" : `hover:text-ink ${at === i ? "text-ink" : "text-quiet"}`}`}>{text}</Link>)}
         </nav>
-        <a href={REPO} aria-label="Sash on GitHub" className={`grid size-10 place-items-center rounded-full transition-colors md:ml-1 ${clear ? "hover:bg-white/16" : "hover:bg-tint"}`}><GithubLogoIcon size={20} weight="fill" /></a>
+        <a href={REPO} aria-label="Sash on GitHub" className={`grid size-10 place-items-center rounded-full transition-colors md:ml-1 ${clear ? "hover:bg-white/16" : "hover:bg-tint"}`}><Glyph name="github" size={20} /></a>
         <Download small className={`ml-1 ${clear ? "btn-light" : ""}`} />
-        <button type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="ml-1 grid size-10 place-items-center rounded-full md:hidden">{open ? <XIcon size={20} weight="bold" /> : <ListIcon size={20} weight="bold" />}</button>
+        <button type="button" aria-expanded={open} aria-controls="menu" aria-label={open ? "Close menu" : "Open menu"} onClick={() => setOpen(!open)} className="ml-1 grid size-10 place-items-center rounded-full md:hidden"><Glyph name={open ? "close" : "menu"} weight={2.2} size={21} /></button>
       </div>
       <nav id="menu" aria-label="Menu" inert={!open} className={`absolute inset-x-0 top-full mt-2 grid origin-top rounded-panel bg-white p-3 text-center text-[19px] font-medium shadow-bar transition-[opacity,transform] duration-300 ease-out md:hidden ${open ? "" : "pointer-events-none -translate-y-2 scale-[0.98] opacity-0"}`}>
         {LINKS.map(([text, href], i) => <Link key={href} href={href} onClick={() => setOpen(false)} aria-current={page === i ? "page" : undefined} className={`rounded-full py-2.5 active:bg-tint ${at === i ? "text-ink" : "text-quiet"}`}>{text}</Link>)}

@@ -36,7 +36,7 @@
   button, summary, select, [role="tab"] { cursor: pointer; }
   :focus-visible { outline: 2px solid var(--color-deep); outline-offset: 3px; }
   ::selection { background: rgb(242 69 45 / 0.22); }
-  @media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+  @media (prefers-reduced-motion: no-preference) { html[data-smooth] { scroll-behavior: smooth; } }
 }
 
 @utility shell { width: min(1140px, 100% - 40px); margin-inline: auto; }
@@ -68,6 +68,14 @@
 .cap { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 6px; border-radius: var(--radius-key); background: #fff; color: var(--color-ink); box-shadow: 0 0 0 1px rgb(16 19 26 / 0.12), 0 2px 0 rgb(16 19 26 / 0.12); font: 500 13px / 1 var(--font-sans); transition: transform 0.16s var(--ease-out), box-shadow 0.16s var(--ease-out), background-color 0.16s; }
 .cap:hover, .cap[data-down], .keys-press:hover .cap { transform: translateY(2px); background: var(--color-tint); box-shadow: 0 0 0 1px rgb(16 19 26 / 0.16), 0 0 0 rgb(16 19 26 / 0.12); }
 
+/* Icons, see components/glyph.tsx. Point at the link or card and the lit part moves. */
+.glyph { --lit: var(--color-accent); overflow: visible; }
+.glyph [data-m] { transform-box: fill-box; transform-origin: center; transition: transform 0.45s var(--ease-spring); }
+:is(.group, a, button):hover > .glyph, .group:hover .glyph {
+  [data-m="left"] { transform: translateX(-1.6px); } [data-m="right"] { transform: translateX(1.6px); } [data-m="up"] { transform: translateY(-1.6px); } [data-m="down"] { transform: translateY(1.6px); }
+  [data-m="grow"] { transform: scale(1.18); } [data-m="wide"] { transform: scaleX(1.3); transform-origin: left; }
+}
+
 /* A window: nested boxes that only ever move, so a changing size never touches layout. See lib/pane.ts. */
 .pane { position: absolute; left: 0; top: 0; will-change: transform; }
 .pane > *, .pane .clip { position: absolute; inset: 0; border-radius: var(--corner, 10px); }
@@ -84,11 +92,6 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
   [data-reveal] { opacity: 1 !important; transform: none !important; }
 }
-
-dialog.film { margin: auto; padding: 0; border: 0; background: none; width: min(1600px, 100vw - 48px, (100dvh - 48px) * 1.6); max-width: none; max-height: none; opacity: 0; transform: scale(0.97); transition: opacity 0.25s var(--ease-out), transform 0.35s var(--ease-out), overlay 0.35s allow-discrete, display 0.35s allow-discrete; }
-dialog.film[open] { opacity: 1; transform: none; }
-@starting-style { dialog.film[open] { opacity: 0; transform: scale(0.97); } }
-dialog.film::backdrop { background: rgb(11 16 32 / 0.86); }
 
 details.fold::details-content { height: 0; overflow: clip; opacity: 0; transition: height 0.35s var(--ease-out), opacity 0.35s, content-visibility 0.35s allow-discrete; }
 details.fold[open]::details-content { height: auto; opacity: 1; }

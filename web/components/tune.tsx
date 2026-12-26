@@ -1,5 +1,5 @@
 "use client";
-import { AppWindowIcon, CheckIcon, CopyIcon, GearSixIcon, KeyboardIcon, MoonIcon, PowerIcon } from "@phosphor-icons/react";
+import { Glyph } from "./glyph";
 import { useEffect, useRef, useState } from "react";
 import { ACTIONS, STYLES, cap, code, keysOf, type StyleId } from "@/lib/shortcuts";
 import { CELLS, Strip, type Frame, type Rect, type Shape } from "@/lib/strip";
@@ -185,12 +185,12 @@ export function Tune({ shots }: { shots: Shots }) {
               </div>
               <span className="bg-ink/10 max-sm:hidden" />
               <div className="flex items-center gap-2 max-sm:justify-between sm:flex-col">
-                <button type="button" aria-label="Settings" {...tell("Settings")} onClick={() => panel.current?.querySelector("input")?.focus()} className={rail}><GearSixIcon size={16} /></button>
-                <button type="button" aria-label="Shortcuts" {...tell("Shortcuts")} onClick={() => styles.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus()} className={rail}><KeyboardIcon size={16} /></button>
-                <button type="button" aria-label="Quit Sash and put windows back" {...tell("Quit Sash and put windows back")} onClick={() => power(false)} className={rail}><PowerIcon size={16} /></button>
+                <button type="button" aria-label="Settings" {...tell("Settings")} onClick={() => panel.current?.querySelector("input")?.focus()} className={rail}><Glyph plain name="settings" size={16} /></button>
+                <button type="button" aria-label="Shortcuts" {...tell("Shortcuts")} onClick={() => styles.current?.querySelector<HTMLElement>('[aria-checked="true"]')?.focus()} className={rail}><Glyph plain name="keys" size={16} /></button>
+                <button type="button" aria-label="Quit Sash and put windows back" {...tell("Quit Sash and put windows back")} onClick={() => power(false)} className={rail}><Glyph plain name="power" size={16} /></button>
                 <span className="flex-1 max-sm:hidden" />
-                <button type="button" disabled={off} aria-pressed={!!b?.floating} aria-label={b?.floating ? "Return this window to the strip" : "Float this window"} {...tell(b?.floating ? "Return this window to the strip" : "Float this window")} onClick={hover} className={rail}><AppWindowIcon size={16} weight={b?.floating ? "fill" : "regular"} /></button>
-                <button type="button" aria-pressed={set.dim_others > 0} aria-label="Dim other windows" {...tell(set.dim_others > 0 ? "Stop dimming other windows" : "Dim other windows")} onClick={() => change({ dim_others: set.dim_others > 0 ? 0 : 0.3 })} className={rail}><MoonIcon size={16} weight={set.dim_others > 0 ? "fill" : "regular"} /></button>
+                <button type="button" disabled={off} aria-pressed={!!b?.floating} aria-label={b?.floating ? "Return this window to the strip" : "Float this window"} {...tell(b?.floating ? "Return this window to the strip" : "Float this window")} onClick={hover} className={rail}><Glyph plain name="float" size={16} /></button>
+                <button type="button" aria-pressed={set.dim_others > 0} aria-label="Dim other windows" {...tell(set.dim_others > 0 ? "Stop dimming other windows" : "Dim other windows")} onClick={() => change({ dim_others: set.dim_others > 0 ? 0 : 0.3 })} className={rail}><Glyph plain name="moon" size={16} /></button>
                 <button type="button" role="switch" aria-checked={!off} aria-label="Sash" {...tell(off ? "Turn Sash on" : "Turn Sash off and put windows back")} onClick={() => power(off)} className={`relative h-[18px] w-8 shrink-0 rounded-full transition-colors duration-200 ${off ? "bg-ink/22" : "bg-accent"}`}><span className={`absolute top-[2px] left-[2px] h-[14px] w-[18px] rounded-full bg-white shadow transition-transform duration-300 ease-spring ${off ? "" : "translate-x-[10px]"}`} /></button>
               </div>
             </div>
@@ -227,7 +227,7 @@ export function Tune({ shots }: { shots: Shots }) {
               <span className="font-mono text-[13px] text-white/70">sash.toml</span>
               <span className="flex gap-1.5">
                 {toml.length > 0 && <button type="button" onClick={() => { change(START); panel.current?.querySelector("input")?.focus({ preventScroll: true }); }} className="h-9 rounded-full px-3 text-[13.5px] font-medium text-white/75 transition-colors hover:text-white focus-visible:outline-white">Reset</button>}
-                <button type="button" onClick={copy} disabled={!toml.length} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[13.5px] font-medium text-ink transition-[scale,opacity] duration-300 ease-spring focus-visible:outline-white active:scale-95 disabled:cursor-default disabled:opacity-35">{copied ? <CheckIcon weight="bold" /> : <CopyIcon weight="bold" />}{copied ? "Copied" : "Copy"}</button>
+                <button type="button" onClick={copy} disabled={!toml.length} className="inline-flex h-9 items-center gap-1.5 rounded-full bg-white px-3.5 text-[13.5px] font-medium text-ink transition-[scale,opacity] duration-300 ease-spring focus-visible:outline-white active:scale-95 disabled:cursor-default disabled:opacity-35">{copied ? <Glyph plain name="check" weight={2.4} /> : <Glyph plain name="copy" weight={2.4} />}{copied ? "Copied" : "Copy"}</button>
               </span>
             </div>
             <pre className="mt-2.5 min-h-[78px] overflow-x-auto font-mono text-[13px] leading-[19.5px] text-white/90"><code>{toml.length ? toml.map((l, i) => <span key={l.key ?? `${l.text}${i}`} className={`block ${l.text.startsWith("[") ? "text-white/70" : ""}`}>{l.text}</span>) : <span className="whitespace-pre-wrap text-white/70">{"# Change something above.\n# The lines for your file appear here."}</span>}</code></pre>

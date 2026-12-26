@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { PageHead } from "@/components/page-head";
+import { Glyph } from "@/components/glyph";
 import { Inline } from "@/components/inline";
 import { releases } from "@/lib/content";
 import { date } from "@/lib/date";
@@ -20,7 +21,13 @@ export default function Changelog() {
               <time dateTime={r.date} className="mt-1 block text-[15px] text-quiet">{date(r.date)}</time>
             </div>
             <div className="mt-10 grid gap-10 rounded-panel bg-white p-7 shadow-panel sm:p-10">
-              {([["New", r.added], ["Fixed", r.fixed], ["Good to know", r.notes]] as const).map(([name, items]) => items && items.length > 0 && (
+              {r.added && (
+                <section>
+                  <h3 className="font-display text-[26px] tracking-[-0.02em] text-ink">New</h3>
+                  <ul className="mt-5 grid gap-x-12 gap-y-6 text-[16px] md:grid-cols-2">{r.added.map(({ icon, text }) => <li key={text} className="group flex gap-4"><Glyph name={icon} size={28} weight={1.5} className="mt-0.5 text-ink" /><span><Inline text={text} /></span></li>)}</ul>
+                </section>
+              )}
+              {([["Fixed", r.fixed], ["Good to know", r.notes]] as const).map(([name, items]) => items && items.length > 0 && (
                 <section key={name}>
                   <h3 className="font-display text-[26px] tracking-[-0.02em] text-ink">{name}</h3>
                   <ul className={`mt-3 grid gap-x-12 gap-y-3 text-[16px] ${items.length > 3 ? "md:grid-cols-2" : ""}`}>{items.map((t, i) => <li key={i}><Inline text={t} /></li>)}</ul>

@@ -1,5 +1,5 @@
 "use client";
-import { ArrowDownIcon, ArrowUpIcon, CaretDownIcon } from "@phosphor-icons/react";
+import { Glyph } from "./glyph";
 import { useMemo, useState } from "react";
 import type { App } from "@/content/types";
 import { date } from "@/lib/date";
@@ -41,9 +41,9 @@ export function CompareList({ apps }: { apps: App[] }) {
           <label htmlFor="sort" className="mr-1 text-[15px]">Sort by</label>
           <span className="relative">
             <select id="sort" value={sort} onChange={e => choose(e.target.value as Sort | "")} className="chip appearance-none pr-9"><option value="">Our order</option>{SORTS.map(([id, name]) => <option key={id} value={id}>{name}</option>)}</select>
-            <CaretDownIcon aria-hidden weight="bold" size={13} className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-ink" />
+            <Glyph plain name="down" weight={2.4} size={13} className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 text-ink" />
           </span>
-          <button type="button" disabled={!sort} onClick={() => setDown(!down)} aria-label={down ? "Sorted high to low. Switch to low to high" : "Sorted low to high. Switch to high to low"} className="chip w-10 px-0 disabled:pointer-events-none disabled:opacity-40">{down ? <ArrowDownIcon weight="bold" /> : <ArrowUpIcon weight="bold" />}</button>
+          <button type="button" disabled={!sort} onClick={() => setDown(!down)} aria-label={down ? "Sorted high to low. Switch to low to high" : "Sorted low to high. Switch to high to low"} className="chip w-10 px-0 disabled:pointer-events-none disabled:opacity-40">{down ? <Glyph plain name="fall" weight={2.4} /> : <Glyph plain name="rise" weight={2.4} />}</button>
         </div>
       </div>
       <p role="status" className="sr-only">{list.length} apps</p>
@@ -58,7 +58,7 @@ export function CompareList({ apps }: { apps: App[] }) {
                 <span className="max-lg:order-2 max-lg:col-span-2 max-lg:mt-1 max-lg:text-ink">{a.onOpen}</span>
                 <span className="max-lg:order-3 max-lg:col-span-2">{a.price}</span>
                 <span className="max-lg:hidden">{a.macos}</span>
-                <CaretDownIcon aria-hidden weight="bold" size={16} className="mt-1 text-quiet transition-transform duration-300 group-open:rotate-180 max-lg:order-1" />
+                <Glyph plain name="down" weight={2.4} size={16} className="mt-1 text-quiet transition-transform duration-300 group-open:rotate-180 max-lg:order-1" />
               </summary>
               <div className="grid gap-x-12 gap-y-6 px-4 pt-1 pb-8 text-[15.5px] lg:grid-cols-[5fr_7fr] lg:px-5">
                 <div className="grid min-w-0 content-start gap-5">

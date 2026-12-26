@@ -1,5 +1,5 @@
 "use client";
-import { MagnifyingGlassIcon } from "@phosphor-icons/react";
+import { Glyph } from "./glyph";
 import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import { ACTIONS, SECTIONS, STYLES, code, keysOf, spoken, type Mod, type StyleId } from "@/lib/shortcuts";
 import { Keys } from "./keys";
@@ -81,7 +81,7 @@ export function ShortcutBoard() {
       <div className="mx-auto mt-4 max-w-[640px]">
         <label htmlFor="find" className="block text-center text-[15px]">Point at a shortcut, press its keys, or choose a key above to see what uses it.</label>
         <span className="relative mt-4 block">
-          <MagnifyingGlassIcon aria-hidden weight="bold" size={17} className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-quiet" />
+          <Glyph plain name="search" weight={2.4} size={17} className="pointer-events-none absolute top-1/2 left-5 -translate-y-1/2 text-quiet" />
           <input id="find" type="search" value={text} onChange={e => setText(e.target.value)} aria-label="Search shortcuts" placeholder="Search, for example: stack" autoComplete="off" className="h-12 w-full rounded-full bg-white pr-5 pl-12 text-[16px] text-ink shadow-[0_0_0_1px_rgb(16_19_26/0.42)] placeholder:text-quiet" />
         </span>
       </div>

@@ -13,7 +13,6 @@ const config: NextConfig = {
   trailingSlash: false,
   images: { unoptimized: true },
   devIndicators: false,
-  experimental: { optimizePackageImports: ["@phosphor-icons/react"] },
 };
 
 export default config;
