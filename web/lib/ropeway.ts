@@ -62,7 +62,7 @@ export function ropeway(p: Parts, set: Setup) {
     s.setAttribute("viewBox", `0 0 ${W} ${H}`);
     for (let x = -8; x <= W + 8; x += 8) d.push(`${x} ${cableAt(x).toFixed(1)}`);
     s.querySelectorAll("path").forEach(q => q.setAttribute("d", `M${d.join("L")}`));
-    p.pylons.forEach((q, i) => { q.style.width = `${230 * u}px`; q.style.transform = `translate(${set.pylons[i] * W - 115 * u}px,${y0 - 32 * u}px)`; });
+    p.pylons.forEach((q, i) => { q.style.width = `${230 * u}px`; q.style.visibility = ""; q.style.transform = `translate(${set.pylons[i] * W - 115 * u}px,${y0 - 32 * u}px)`; });
   };
 
   const frame = (t: number) => {

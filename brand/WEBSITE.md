@@ -31,4 +31,4 @@ Comparisons, guides and the changelog are in `web/content/`.
 
 ## Hosting
 
-GitHub Pages publishes every push to `main`. The site also runs on Vercel: import the repository and set **Root Directory** to `web`. `next.config.ts` picks the right address for each.
+GitHub Pages publishes every push to `main`. Browsers keep a page for ten minutes, so each release also carries the style and script files of the one before (`web/scripts/keep-previous.mjs`). The site also runs on Vercel: import the repository and set **Root Directory** to `web`. `next.config.ts` picks the right address for each.
