@@ -34,6 +34,7 @@ DistributedNotificationCenter.default().addObserver(forName: .init("sash.fixture
     switch p[0] {
     case "open": open(Double(p[1])!, Double(p[2])!, min: p.count > 3 ? Double(p[3])! : 100)
     case "tab": open(500, 400, tabbed: true)
+    case "out": win(p[1])?.orderOut(nil)
     case "close": win(p[1])?.close()
     case "min": win(p[1])?.miniaturize(nil)
     case "unmin": win(p[1])?.deminiaturize(nil)

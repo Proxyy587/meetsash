@@ -104,7 +104,12 @@ final class AppProxy {
                 if e != .success && e != .notificationAlreadyRegistered { ok = false }
                 if e == .cannotComplete { break }   // no answer: asking for the rest would only wait again
             }
-            if ok || attempt >= 12 { done(ok) } else {
+            if ok || attempt >= 12 {
+                // Some apps report a window being ordered out only to observers on the app itself.
+                // Keep the per-window subscription too for apps that don't support this one.
+                AXObserverAddNotification(self.observer!, self.ax, kAXUIElementDestroyedNotification as CFString, me)
+                done(ok)
+            } else {
                 self.queue.asyncAfter(deadline: .now() + 0.1 * Double(attempt + 1)) { self.observe(attempt: attempt + 1, done) }
             }
         }
