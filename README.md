@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://proxyy587.github.io/meetsash/">
+  <a href="https://www.meetsash.site/">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="brand/logo-dark.svg">
       <img src="brand/logo-light.svg" alt="Sash" height="72">
@@ -15,9 +15,9 @@
 <p align="center">
   <a href="https://github.com/Proxyy587/meetsash/releases/latest/download/Sash.dmg"><b>Download Sash</b></a>
   &nbsp;·&nbsp;
-  <a href="https://proxyy587.github.io/meetsash/">Website</a>
+  <a href="https://www.meetsash.site/">Website</a>
   &nbsp;·&nbsp;
-  <a href="https://proxyy587.github.io/meetsash/compare">Compare</a>
+  <a href="https://www.meetsash.site/compare">Compare</a>
   &nbsp;·&nbsp;
   <a href="docs/shortcuts.md">Shortcuts</a>
   &nbsp;·&nbsp;
@@ -29,11 +29,11 @@
 Your windows sit side by side on one long strip that slides under the screen. Open another and it joins the row next to the current one, while the rest keep their size.
 
 <p align="center">
-  <a href="https://proxyy587.github.io/meetsash/">
+  <a href="https://www.meetsash.site/">
     <img src="web/public/media/hero.webp" alt="Three real Mac windows side by side on a Sash strip, with more past the edge of the screen" width="880">
   </a>
   <br>
-  <a href="https://proxyy587.github.io/meetsash/">Watch it move</a>
+  <a href="https://www.meetsash.site/">Watch it move</a>
 </p>
 
 macOS 14 or later. One app for Apple silicon and Intel. MIT licensed.
