@@ -52,7 +52,7 @@ export default function Home() {
 
       <section id="speed" className="section overflow-x-clip pt-4! text-center">
         <h2 className="title-section">Switch windows. Type <em>right away.</em></h2>
-        <p className="lead mx-auto mt-4 mb-10 max-w-[min(52ch,100%-40px)]">The next window now takes your typing at once. It used to wait until the row had stopped.</p>
+        <p className="lead mx-auto mt-4 mb-10 max-w-[min(52ch,100%-40px)]">If you typed right after the shortcut, your first letters used to land in the old window. Now they go where you meant.</p>
         <Speed />
         <p className="mt-9"><Link href="/benchmarks" className="link">See every number</Link></p>
       </section>
