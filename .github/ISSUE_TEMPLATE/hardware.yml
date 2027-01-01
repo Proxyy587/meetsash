@@ -1,0 +1,32 @@
+name: Hardware report
+description: Tell us how Sash runs on an Intel Mac, a second display, or with finger swipes.
+body:
+  - type: checkboxes
+    id: tried
+    attributes:
+      label: What did you try?
+      options:
+        - label: An Intel Mac
+        - label: A second display
+        - label: Three-finger swipes
+        - label: Four-finger swipes
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Pro 2019, macOS 15
+    validations:
+      required: true
+  - type: input
+    id: sash
+    attributes:
+      label: Sash version
+      description: See Settings > About.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What worked, and what did not?
+    validations:
+      required: true

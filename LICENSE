@@ -1,0 +1,117 @@
+# Sash License
+
+Copyright (c) 2026-2027 Abhijit Bhattacharjee. All rights are reserved, except those given below.
+
+**In short.** You may read all of this, use Sash for free, and change it for yourself. You may not sell it, publish it, share changed versions of it, or use its code, artwork or design in something you give to other people, whether you charge for it or not. This paragraph is only a summary. Parts 1 to 5 are the terms, and Abhijit Bhattacharjee is the licensor.
+
+## Part 1. What is covered
+
+In these terms, **the software** means everything in this repository, every Sash download, and the Sash website, as far as copyright or other law protects it. That includes:
+
+- the source code, scripts, tests and settings files;
+- the design of the app and the website: screens, layouts, overlays, animations and their look as a whole;
+- the artwork: the painted sky, clouds, cabins and pylons, the icons, the posters, pictures, videos and sounds;
+- the writing: the website, guides, documentation and text inside the app.
+
+The name Sash, the Sash logo and the app icon are not licensed at all, except to refer to Sash itself.
+
+Work by other people that Sash includes keeps its own terms. It is listed in [THIRD-PARTY.md](THIRD-PARTY.md).
+
+## Part 2. The license
+
+Part 2 is the PolyForm Strict License 1.0.0, word for word.
+
+---
+
+# PolyForm Strict License 1.0.0
+
+<https://polyformproject.org/licenses/strict/1.0.0>
+
+## Acceptance
+
+In order to get any license under these terms, you must agree to them as both strict obligations and conditions to all your licenses.
+
+## Copyright License
+
+The licensor grants you a copyright license for the software to do everything you might do with the software that would otherwise infringe the licensor's copyright in it for any permitted purpose, other than distributing the software or making changes or new works based on the software.
+
+## Patent License
+
+The licensor grants you a patent license for the software that covers patent claims the licensor can license, or becomes able to license, that you would infringe by using the software.
+
+## Noncommercial Purposes
+
+Any noncommercial purpose is a permitted purpose.
+
+## Personal Uses
+
+Personal use for research, experiment, and testing for the benefit of public knowledge, personal study, private entertainment, hobby projects, amateur pursuits, or religious observance, without any anticipated commercial application, is use for a permitted purpose.
+
+## Noncommercial Organizations
+
+Use by any charitable organization, educational institution, public research organization, public safety or health organization, environmental protection organization, or government institution is use for a permitted purpose regardless of the source of funding or obligations resulting from the funding.
+
+## Fair Use
+
+You may have "fair use" rights for the software under the law. These terms do not limit them.
+
+## No Other Rights
+
+These terms do not allow you to sublicense or transfer any of your licenses to anyone else, or prevent the licensor from granting licenses to anyone else.  These terms do not imply any other licenses.
+
+## Patent Defense
+
+If you make any written claim that the software infringes or contributes to infringement of any patent, your patent license for the software granted under these terms ends immediately. If your company makes such a claim, your patent license ends immediately for work on behalf of your company.
+
+## Violations
+
+The first time you are notified in writing that you have violated any of these terms, or done anything with the software not covered by your licenses, your licenses can nonetheless continue if you come into full compliance with these terms, and take practical steps to correct past violations, within 32 days of receiving notice.  Otherwise, all your licenses end immediately.
+
+## No Liability
+
+***As far as the law allows, the software comes as is, without any warranty or condition, and the licensor will not be liable to you for any damages arising out of these terms or the use or nature of the software, under any kind of legal claim.***
+
+## Definitions
+
+The **licensor** is the individual or entity offering these terms, and the **software** is the software the licensor makes available under these terms.
+
+**You** refers to the individual or entity agreeing to these terms.
+
+**Your company** is any legal entity, sole proprietorship, or other kind of organization that you work for, plus all organizations that have control over, are under the control of, or are under common control with that organization.  **Control** means ownership of substantially all the assets of an entity, or the power to direct its management and policies by vote, contract, or otherwise.  Control can be direct or indirect.
+
+**Your licenses** are all the licenses granted to you for the software under these terms.
+
+**Use** means anything you do with the software requiring one of your licenses.
+
+---
+
+## Part 3. Extra permissions
+
+The licensor also allows the following, for as long as you follow the rest of these terms. Where Part 2 is stricter, this part applies.
+
+1. **Use at work.** You may run the official, unchanged Sash app on any Mac you use, including for paid work.
+2. **Private changes.** You may change the software and build your own version, if only you use it and you do not give it to anyone else or publish it.
+3. **Contributions.** You may keep a fork on GitHub and publish changes in it, only to read the code or to prepare a pull request to the official Sash repository.
+4. **Showing Sash.** You may publish screenshots and recordings of Sash in use, for example in a review, an article, a lesson or a video, also if you earn money from that. You may quote short pieces of the code to discuss them.
+
+For anything else, ask for written permission first, at <https://github.com/Proxyy587/meetsash/issues>.
+
+## Part 4. What is not allowed
+
+This part gives examples, so nobody has to guess. Without written permission you may not:
+
+1. sell, rent or license the software, or charge for access to it;
+2. give away, upload or publish copies of it, including free, renamed, "community" or "unlocked" versions, or offer its downloads from another place. You may link to the official ones;
+3. publish a changed version, or any product, website, template, theme or design kit that contains or is based on its code, artwork, writing or design;
+4. copy it by another route, such as rewriting the code in another language, tracing the artwork, or rebuilding its screens closely from screenshots;
+5. do any of this through an AI tool. Giving the software or pictures of it to a tool, and publishing a copy or close imitation that comes out, is the same as copying it by hand;
+6. use the software to train an AI model, or put it in a data set for that;
+7. remove or change copyright notices or these terms, or say that the software is your own work.
+
+These terms cover what the law protects. They do not limit fair use or similar rights, and they make no claim on general ideas.
+
+The licensor may report copies to the service that hosts them and ask to have them taken down, and may use every other remedy the law gives.
+
+## Part 5. Earlier versions
+
+These terms apply to Sash 1.2.2 and later, and to everything in this repository. Copies that somebody received earlier under other terms keep those terms.

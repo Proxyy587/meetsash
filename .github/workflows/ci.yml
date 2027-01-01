@@ -1,0 +1,34 @@
+name: CI
+
+# Free Macs are often scarce, so only changes to the app ask for one. Feedback has its own tests in feedback.yml.
+on:
+  push:
+    branches: ["**"]
+    paths: ["Sources/**", "Tests/**", "Package.swift", "scripts/**", ".github/workflows/ci.yml"]
+  pull_request:
+    paths: ["Sources/**", "Tests/**", "Package.swift", "scripts/**", ".github/workflows/ci.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Build and test
+    runs-on: macos-26
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Show Swift version
+        run: swift --version
+      - name: Build
+        run: swift build
+      # scripts/live-test.sh is left out on purpose: it needs Accessibility permission, which CI cannot grant.
+      - name: Unit tests
+        run: scripts/test.sh
